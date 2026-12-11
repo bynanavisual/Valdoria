@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas de Valdoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=UnifrakturCook:wght@700&display=swap">
+<style>
+/* Atlas de Valdoria: marco de encaje granate, lino gris y papel crema.
+   Un solo aspecto oscuro por decisión de diseño; todos los colores salen de estos tokens. */
+:root{
+  --f-title:'UnifrakturCook','Old English Text MT',Georgia,serif;
+  --f-body:'EB Garamond',Garamond,Georgia,serif;
+  --f-head:'Cormorant Garamond','EB Garamond',Georgia,serif;
+  --f-hand:'Caveat','Segoe Script',cursive;
+  --f-type:'Special Elite','Courier New',monospace;
+
+  --black:#120d0e; --burg:#5e1b2d; --burg-hi:#7d2f43; --burg-lo:#33101a;
+  --linen:#9d968b; --linen-lo:#857e73; --cream:#e9dec4;
+  --paper:#efe6d2; --paper-2:#e2d4b6; --paper-3:#d2be96;
+  --ink:#2a1e18; --ink-soft:#5d4a3a; --rule:#b39d74; --link:#7e1f31;
+
+  --garnet:#8a1f2b; --ocre:#9a6d1e; --copper:#a0522d; --shadow:#2e2630; --steel:#3f5f7a; --moss:#4a6234;
+  --violet:#5a3a7a; --ice:#4f7f94; --teal:#2e8b86; --rose:#b8467a; --lilac:#8e5ccf; --lime:#6f8f3a; --iron:#5d5d63;
+  --on:#f6ecd2;
+
+  --sea:#c3c4ae; --sea-line:#8b8a68; --land:#efe3c2; --land-edge:#6e583a;
+  --mtn:#bfa77a; --mtn-shade:#8d7550; --ash:#6f6a63; --river:#5f7f8e; --snow:#f7f3e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.5;
+  background:#0d090a radial-gradient(ellipse at 50% 0, #1d1215 0, #0d090a 70%);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 48px;
+}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:#0d090a}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+button{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--garnet); outline-offset:2px}
+[hidden]{display:none !important}
+a{color:var(--link)}
+
+/* Marco granate de encaje */
+.frame{
+  position:relative; max-width:1280px; margin:24px auto 0; padding:46px 40px 40px; border-radius:30px;
+  background-color:var(--burg);
+  background-image:radial-gradient(circle at 6px 6px, rgba(255,226,226,.17) 1.4px, transparent 2.2px), radial-gradient(circle at 0 0, rgba(0,0,0,.2) 0, transparent 8px);
+  background-size:12px 12px;
+  box-shadow:0 0 0 2px #000, inset 0 0 0 4px var(--burg-hi), inset 0 0 0 7px var(--burg-lo), inset 0 0 0 10px rgba(233,222,196,.26), 0 20px 60px rgba(0,0,0,.65);
+}
+.frame::before,.frame::after{
+  content:""; position:absolute; left:22px; right:22px; height:14px; pointer-events:none;
+  background:radial-gradient(circle at 9px 0, transparent 7.5px, var(--burg-hi) 8px 11px, transparent 11.5px) 0 0/18px 14px repeat-x;
+}
+.frame::before{top:12px}
+.frame::after{bottom:12px; transform:scaleY(-1)}
+.bow{position:absolute; left:-30px; top:-18px; width:128px; height:110px; z-index:3; filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)); pointer-events:none}
+.locket{position:absolute; right:34px; top:-30px; width:82px; height:112px; z-index:3; filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)); pointer-events:none}
+
+/* Cuerpo de lino */
+.inner{
+  position:relative; padding:22px; border:2px solid #000; border-radius:4px;
+  background-color:var(--linen);
+  background-image:repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+  box-shadow:0 0 0 2px var(--cream), 0 0 0 4px #000, inset 0 0 40px rgba(0,0,0,.25);
+}
+
+/* Cabecera */
+.banner{
+  display:grid; grid-template-columns:minmax(90px,23%) minmax(0,1fr); background:#0b0807; margin-bottom:16px;
+  border:2px solid #000; box-shadow:0 0 0 3px var(--cream), 0 0 0 5px #000, inset 0 0 0 3px var(--cream), inset 0 0 0 5px #000;
+}
+.banner .tower{padding:8px 0 8px 8px; min-width:0}
+.banner .tower svg{display:block; width:100%; height:100%; min-height:110px}
+.titlebox{
+  position:relative; min-width:0; margin:8px; display:grid; place-items:center; text-align:center; padding:18px 12px 14px;
+  background-color:#241c1a;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='%23251d1b'/><g fill='none' stroke='%23b9aa86' stroke-width='1.3' opacity='.75'><path d='M32 4 C19 13 19 26 32 32 C45 26 45 13 32 4Z'/><path d='M32 60 C19 51 19 38 32 32 C45 38 45 51 32 60Z'/><path d='M4 32 C13 19 26 19 32 32 C26 45 13 45 4 32Z'/><path d='M60 32 C51 19 38 19 32 32 C38 45 51 45 60 32Z'/><circle cx='32' cy='32' r='3'/></g></svg>");
+  background-size:64px 64px; box-shadow:inset 0 0 0 1px rgba(233,222,196,.35);
+}
+.titlebox h1{
+  font-family:var(--f-title); font-weight:700; line-height:1; color:var(--cream); font-size:clamp(2.3rem, 6.4vw, 4.3rem);
+  text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000,2px 2px #000,-2px -2px #000,2px -2px #000,-2px 2px #000,4px 4px 0 #000;
+  text-wrap:balance;
+}
+.titlebox p{margin-top:10px; font-family:var(--f-head); font-size:1.05rem; font-style:italic; color:var(--cream); text-shadow:0 1px 2px #000; background:rgba(0,0,0,.45); padding:2px 12px}
+
+/* Menú */
+.nav{
+  display:flex; justify-content:space-around; gap:2px; overflow-x:auto; margin-bottom:20px; padding:6px;
+  background:#0b0807; border:2px solid #000; box-shadow:0 0 0 3px var(--cream), 0 0 0 5px #000;
+}
+.nav button{
+  flex:1 0 auto; background:none; border:0; padding:13px 14px 11px; cursor:pointer;
+  font-family:var(--f-head); font-weight:600; font-size:1.2rem; letter-spacing:.14em; color:var(--cream); position:relative;
+}
+.nav button::after{content:""; position:absolute; left:18%; right:18%; bottom:5px; height:2px; background:var(--cream); transform:scaleX(0); transition:transform .2s}
+.nav button:hover::after,.nav button[aria-current="page"]::after{transform:scaleX(1)}
+.nav button[aria-current="page"]{color:#fff}
+
+/* Columnas */
+.cols{display:grid; grid-template-columns:204px minmax(0,1fr); gap:24px; align-items:start}
+.cols.wide{grid-template-columns:minmax(0,1fr)}
+.cols.wide .side{display:none}
+.side{display:grid; gap:26px; min-width:0}
+.log{
+  position:relative; background:var(--paper); padding:20px 18px 96px; border-radius:34px; color:var(--ink); font-size:16px; line-height:1.38;
+  box-shadow:0 0 0 5px var(--paper), 0 0 0 7px #8d7a58, 3px 5px 0 7px rgba(0,0,0,.25);
+  outline:2px dotted #a58f66; outline-offset:-9px;
+}
+.log h3{font-family:var(--f-head); font-weight:700; font-size:1.35rem; text-align:center; margin-bottom:8px}
+.log ul{padding-left:18px; display:grid; gap:7px}
+.log b{font-weight:700}
+.log .candle{position:absolute; left:6px; bottom:-8px; width:58px; height:104px; filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4))}
+.tomo{display:grid; justify-items:center; gap:6px}
+.tomo svg{width:100%; max-width:204px; height:auto; filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
+.tomo .pages{display:flex; gap:8px}
+.tomo button{background:#2a1c14; color:var(--cream); border:1px solid #000; box-shadow:inset 0 0 0 2px #7a6140; padding:4px 12px; cursor:pointer; font-family:var(--f-head); font-weight:600; font-size:.95rem; letter-spacing:.06em}
+.tomo button:hover{background:#43301f}
+
+/* Hoja principal */
+.page{
+  position:relative; min-width:0; padding:30px 34px 34px; border-radius:28px; background:var(--paper); overflow:hidden;
+  background-image:radial-gradient(ellipse at 88% 6%, rgba(139,94,52,.16), transparent 40%), radial-gradient(ellipse at 6% 96%, rgba(139,94,52,.13), transparent 38%);
+  border:3px solid #2e211b; box-shadow:inset 0 0 0 5px var(--paper), inset 0 0 0 7px var(--rule), 0 4px 14px rgba(0,0,0,.35);
+}
+.page::before{content:""; position:absolute; right:64px; top:30px; width:104px; height:104px; border-radius:50%; border:6px solid rgba(139,94,52,.16); filter:blur(.7px); pointer-events:none}
+.page::after{content:""; position:absolute; left:-30px; bottom:60px; width:130px; height:130px; border-radius:50%; border:5px solid rgba(139,94,52,.11); filter:blur(.7px); pointer-events:none}
+.vine{position:absolute; right:10px; top:6px; width:150px; height:150px; pointer-events:none; opacity:.9}
+.view{position:relative; z-index:1}
+.view > header{margin-bottom:18px; max-width:calc(100% - 140px)}
+h2{font-family:var(--f-head); font-weight:700; font-size:clamp(2rem, 4.6vw, 2.9rem); line-height:1.05; text-wrap:balance}
+h2 small{font-size:.5em; font-weight:500; font-style:italic; color:var(--ink-soft); margin-left:6px}
+.lead{margin-top:10px; max-width:66ch}
+.lead::first-letter{
+  float:left; font-family:var(--f-title); font-size:3.4em; line-height:.78; padding:10px 11px 6px; margin:4px 10px 0 0; color:var(--cream);
+  background:#46362a; border:2px solid #1b120d; box-shadow:inset 0 0 0 2px #a68d63;
+}
+.muted{color:var(--ink-soft)}
+.eyebrow{font-family:var(--f-head); font-weight:700; font-size:.95rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft)}
+.lab{display:block; font-family:var(--f-head); font-weight:700; font-size:.92rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px}
+
+/* Controles */
+.bar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.chip{
+  background:var(--paper-2); border:1px solid #3a2a20; padding:5px 12px; cursor:pointer; color:var(--ink);
+  font-family:var(--f-head); font-weight:700; font-size:.95rem; letter-spacing:.07em; box-shadow:inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px #a58f66;
+}
+.chip:hover{background:var(--paper-3)}
+.chip[aria-pressed="true"]{background:#3a2a20; color:var(--cream); box-shadow:inset 0 0 0 2px #3a2a20, inset 0 0 0 3px #a68d63}
+.chip.sm{padding:2px 10px; font-family:var(--f-body); font-weight:500; font-size:15px; letter-spacing:0}
+.btn{
+  display:inline-block; background:#3a2a20; color:var(--cream); border:1px solid #000; padding:6px 14px; cursor:pointer;
+  font-family:var(--f-head); font-weight:700; font-size:.95rem; letter-spacing:.08em; box-shadow:inset 0 0 0 2px #3a2a20, inset 0 0 0 3px #a68d63;
+}
+.btn:hover{background:var(--burg)}
+.lnk{background:none; border:0; padding:0; text-align:left; cursor:pointer; color:var(--link); text-decoration:underline; text-decoration-color:rgba(126,31,49,.4); text-underline-offset:3px}
+.lnk:hover{text-decoration-color:var(--link)}
+.lnk b{font-family:var(--f-head); font-weight:700; margin-right:5px; color:var(--ink)}
+.pill{display:inline-block; font-family:var(--f-head); font-weight:700; font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; color:var(--pc,var(--ink)); border:1.5px solid var(--pc,var(--ink)); padding:0 8px}
+.dot{display:inline-block; width:12px; height:12px; border-radius:50%; flex:none; border:1px solid var(--ink); vertical-align:-1px}
+
+/* Zonas hundidas, como "entradas recientes" */
+.sunk{background:var(--paper-2); border:2px solid #4b3a2c; padding:16px 18px; box-shadow:inset 0 0 0 3px var(--paper-2), inset 0 0 0 4px #a58f66, 0 2px 6px rgba(0,0,0,.2); min-width:0}
+.sunk h3{font-family:var(--f-title); font-weight:700; font-size:2rem; line-height:1.1; text-wrap:balance}
+.sunk h3 em{display:block; font-family:var(--f-body); font-style:italic; font-weight:400; font-size:1.05rem; color:var(--ink-soft)}
+.panelgrid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:6px 26px; margin-top:16px}
+.panelgrid > div{min-width:0}
+.panelgrid .block{border-top:1px solid var(--rule); padding-top:10px; margin-top:10px}
+.panelgrid .block:first-child{border-top:0; padding-top:0; margin-top:0}
+.who{display:inline-flex; align-items:center; gap:7px; margin:0 6px 6px 0; background:var(--paper); border:1px solid #6d5a40; padding:2px 10px 2px 8px; cursor:pointer}
+.who:hover{background:var(--paper-3)}
+.head p{font-style:italic; font-size:1.12rem}
+.sunk ul{list-style:none; padding:0; display:grid; gap:4px}
+dl.facts{display:grid; grid-template-columns:auto 1fr; gap:3px 14px}
+dl.facts dt{font-family:var(--f-head); font-weight:700; font-size:.9rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); padding-top:3px}
+
+/* Mapa */
+.mapbox{background:#cfc5a4; padding:8px; border:2px solid #3a2a20; box-shadow:inset 0 0 0 2px #cfc5a4, inset 0 0 0 3px #7a6445}
+.mapscroll{overflow-x:auto}
+#map,#rel,#ruler{display:block; height:auto}
+#map{width:100%; min-width:820px}
+#rel{width:100%; min-width:760px}
+#ruler{width:100%; min-width:640px}
+.legend{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px 24px; list-style:none; padding:0; margin:18px 0 0}
+.legend li{display:flex; align-items:center; gap:10px; font-size:16px}
+.legend svg{flex:none; width:44px; height:16px; overflow:visible}
+.flags{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:14px; font-size:16px}
+.flags span{display:inline-flex; align-items:center; gap:7px}
+.places{margin-top:18px}
+
+.pin,.tok,.node,.rdot,.region,.cursed,.island{cursor:pointer; outline:none}
+.pin .hit{fill:transparent}
+.pin .ring{fill:none; stroke:var(--garnet); stroke-width:2; stroke-dasharray:3 3; opacity:0}
+.pin:hover .ring,.pin:focus-visible .ring,.pin.sel .ring{opacity:1}
+.pin use{stroke:#2a1e18; stroke-width:1.2; stroke-linejoin:round; pointer-events:none}
+.lbl{font-family:var(--f-head); font-size:15px; font-weight:700; letter-spacing:.03em; fill:#2a1e18; paint-order:stroke; stroke:var(--land); stroke-width:4px; stroke-linejoin:round}
+.rlbl{font-family:var(--f-head); font-weight:600; letter-spacing:.3em; text-anchor:middle; fill:#5d4a3a; opacity:.75; paint-order:stroke; stroke:var(--land); stroke-width:3px; pointer-events:none}
+.slbl{font-family:var(--f-body); font-style:italic; font-size:18px; letter-spacing:.14em; text-anchor:middle; fill:#5a5a42; opacity:.85; pointer-events:none}
+.rtxt{font-family:var(--f-body); font-style:italic; font-size:13px; fill:#5d4a3a; paint-order:stroke; stroke:var(--land); stroke-width:3px}
+.region{fill-opacity:.14; stroke-width:2; stroke-dasharray:10 6; stroke-opacity:.8}
+.region:hover{fill-opacity:.26}
+.region.sel{fill-opacity:.28; stroke-width:3.2; stroke-opacity:1}
+.cursed{fill:url(#hatch); stroke:var(--ash); stroke-width:2; stroke-dasharray:4 3}
+.cursed.clean{fill:var(--moss); fill-opacity:.22; stroke:var(--moss)}
+.cursed:hover{stroke-width:3}
+.cursed.sel{stroke:var(--garnet); stroke-width:3}
+.route{fill:none; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
+.r-merc{stroke:#2a1e18; stroke-width:2.2; stroke-dasharray:7 5; opacity:.7}
+.r-polvo{stroke:var(--ocre); stroke-width:2.8; stroke-dasharray:2 6; opacity:.95}
+.r-ceniza{stroke:var(--ash); stroke-width:3.2; stroke-dasharray:.1 7; opacity:.95}
+.r-vuelo{stroke:var(--garnet); stroke-width:2; stroke-dasharray:10 4 2 4; opacity:.85}
+.river{fill:none; stroke:var(--river); stroke-width:3.4; stroke-linecap:round; opacity:.9; pointer-events:none}
+.terrain{pointer-events:none}
+.tok circle{stroke:var(--paper); stroke-width:2.4}
+.tok text{font-family:var(--f-head); font-size:14px; font-weight:700; text-anchor:middle; dominant-baseline:central; fill:var(--on); pointer-events:none}
+.tok:hover circle,.tok:focus-visible circle{stroke:var(--garnet)}
+#map.hide-regiones .layer-regiones,#map.hide-rutas .layer-rutas,#map.hide-malditas .layer-malditas,#map.hide-gente .layer-gente{display:none}
+.island{fill-opacity:.16; stroke-width:2; stroke-dasharray:8 5}
+
+/* Cronología */
+.ruler{padding:10px 10px 4px; margin-bottom:22px}
+.rk{font-family:var(--f-head); font-size:13px; font-weight:600; fill:#5d4a3a; text-anchor:middle}
+.rk.w{fill:var(--garnet); font-weight:700}
+.rdot:hover{stroke:#2a1e18; stroke-width:2}
+.tl{list-style:none; padding:0; margin:0}
+.ev{display:grid; grid-template-columns:120px 22px minmax(0,1fr); gap:0 16px; padding-bottom:20px}
+.ev-year{text-align:right; padding-top:2px}
+.ev-year strong{display:block; font-family:var(--f-head); font-weight:700; font-size:2rem; line-height:1.05; font-variant-numeric:tabular-nums}
+.ev-year small{display:block; font-size:14px; color:var(--ink-soft); line-height:1.25; margin-top:2px}
+.ev-rail{position:relative}
+.ev-rail::before{content:""; position:absolute; left:50%; top:0; bottom:-20px; width:2px; margin-left:-1px; background:var(--rule)}
+.ev:last-child .ev-rail::before{bottom:0}
+.ev-rail::after{content:""; position:absolute; left:50%; top:9px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:var(--kc); border:3px solid var(--paper); box-shadow:0 0 0 1px var(--kc)}
+.ev-body h3{font-family:var(--f-head); font-weight:700; font-size:1.35rem; line-height:1.2; margin:6px 0}
+.ev-body .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.ev.flash .sunk{animation:flash 1.6s ease-out}
+@keyframes flash{0%,35%{background:#f4e8c6; border-color:var(--garnet)} 100%{background:var(--paper-2)}}
+
+/* Relaciones */
+.edge{fill:none; stroke-linecap:round; transition:opacity .2s}
+.edge.dim{opacity:.08}
+.e-afecto{stroke:var(--moss); stroke-width:3}
+.e-enemistad{stroke:var(--garnet); stroke-width:3.4}
+.e-rivalidad{stroke:var(--ocre); stroke-width:3; stroke-dasharray:8 6}
+.e-trato{stroke:var(--shadow); stroke-width:3; stroke-dasharray:2 5 12 5}
+.node{transition:opacity .2s}
+.node.dim{opacity:.4}
+.node .halo{fill:none; stroke:var(--garnet); stroke-width:2.4; stroke-dasharray:4 4; opacity:0}
+.node:hover .halo,.node:focus-visible .halo,.node.sel .halo{opacity:1}
+.node .frame2{fill:var(--paper); stroke:#5d4a3a; stroke-width:1.2}
+.node .core{stroke:#2a1e18; stroke-width:1.6}
+.node .init{font-family:var(--f-title); font-weight:700; font-size:26px; text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.node .nm{font-family:var(--f-head); font-weight:700; font-size:15px; letter-spacing:.05em; text-anchor:middle; fill:#2a1e18; paint-order:stroke; stroke:#cfc5a4; stroke-width:4px}
+.node .sb{font-family:var(--f-body); font-style:italic; font-size:13px; text-anchor:middle; fill:#5d4a3a; paint-order:stroke; stroke:#cfc5a4; stroke-width:4px}
+.rels li{border-top:1px solid var(--rule); padding-top:9px}
+.rels li:first-child{border-top:0; padding-top:0}
+.rels li p{margin-top:4px; font-size:16.5px; line-height:1.4}
+.rels .top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+
+/* Personajes */
+.cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:18px}
+.card{padding:16px 18px 16px; display:flex; flex-direction:column; gap:9px}
+.card .top{display:flex; align-items:center; gap:14px}
+.card .badge{flex:none; width:50px; height:50px; border-radius:50%; border:2px solid #2a1e18; display:grid; place-items:center; font-family:var(--f-title); font-weight:700; font-size:28px; color:var(--on); outline:1px solid var(--rule); outline-offset:3px}
+.card h3{font-family:var(--f-title); font-weight:700; font-size:1.7rem; line-height:1.05}
+.card h3 em{display:block; font-family:var(--f-body); font-style:italic; font-weight:400; font-size:1rem; color:var(--ink-soft); margin-top:2px}
+.card p{font-size:16.5px; line-height:1.42}
+.card .acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:4px}
+
+/* Pie */
+.thumbs{display:flex; gap:8px; margin-top:22px; overflow:hidden}
+.thumbs div{flex:1 0 96px; height:76px; border:3px solid var(--cream); outline:1px solid #000; background:#3a2e26; display:grid; place-items:center; box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.thumbs svg{width:46px; height:46px; opacity:.9}
+.foot{margin-top:18px; font-size:15px; font-style:italic; color:#2a1e18; text-align:center; text-shadow:0 1px 0 rgba(255,255,255,.2)}
+
+@media (max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .side{grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); order:2}
+  .log{padding-bottom:96px}
+  .view > header{max-width:100%}
+  .vine{display:none}
+  .panelgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .frame{padding:38px 14px 32px; border-radius:22px}
+  .inner{padding:12px}
+  .page{padding:22px 16px 24px}
+  .bow{width:96px; left:-16px}
+  .locket{width:60px; right:20px}
+  .ev{grid-template-columns:22px minmax(0,1fr); gap:0 12px}
+  .ev-rail{grid-column:1; grid-row:1 / span 2}
+  .ev-year{grid-column:2; grid-row:1; text-align:left; display:flex; align-items:baseline; gap:10px; padding-bottom:6px}
+  .ev-year small{margin:0}
+  .ev .sunk{grid-column:2; grid-row:2}
+  .banner{grid-template-columns:minmax(0,1fr)}
+  .banner .tower{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none !important; animation:none !important}}
+
+</style>
+<style>
+/* Bestiario: libreta de campo sobre un archivo oscuro, con fichas a máquina, notas a mano y bocetos a tinta. */
+.bst{
+  position:relative; padding:14px 14px 16px; color:var(--cream); min-width:0;
+  background:#100b09 radial-gradient(ellipse at 50% 0, #241812, #100b09 70%);
+  border:2px solid #000; box-shadow:0 0 0 3px var(--cream), 0 0 0 5px #000, inset 0 0 0 2px #5a4630;
+}
+.bst-top{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+.bst-title{font-family:var(--f-head); font-weight:700; font-size:1.7rem; letter-spacing:.06em; line-height:1}
+.bst-title small{display:block; font-family:var(--f-hand); font-weight:400; font-size:1.15rem; letter-spacing:0; color:#bda982; margin-top:3px}
+.bst-tabs{display:flex; gap:4px; flex-wrap:wrap}
+.bst-tab{
+  background:linear-gradient(#d5c294,#a98f60); color:#2a1e18; border:1px solid #000; border-bottom:0; padding:8px 18px 6px; cursor:pointer;
+  font-family:var(--f-head); font-weight:700; font-size:1rem; letter-spacing:.1em; border-radius:6px 6px 0 0; box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+}
+.bst-tab[aria-pressed="true"]{background:linear-gradient(#f0dfb4,#d6bf8b); transform:translateY(-3px); padding-bottom:9px}
+.bst-body{display:grid; grid-template-columns:210px minmax(0,1fr); gap:14px; align-items:start}
+.bst-side{background:#171110; border:1px solid #4a382b; padding:10px 8px 8px; max-height:700px; overflow:auto; min-width:0}
+.bst-side h4{font-family:var(--f-head); font-weight:700; font-size:1.05rem; letter-spacing:.2em; color:#c75b52; padding:2px 8px 8px; text-transform:uppercase}
+.bst-side ul{list-style:none; padding:0; display:grid; gap:2px}
+.bst-item{
+  display:flex; align-items:center; gap:9px; width:100%; background:transparent; border:0; border-left:3px solid transparent; padding:6px 8px; cursor:pointer; text-align:left;
+  color:#cdbf9f; font-family:var(--f-head); font-weight:600; font-size:1.02rem; letter-spacing:.03em;
+}
+.bst-item svg{flex:none; width:26px; height:28px; opacity:.85}
+.bst-item:hover{background:rgba(233,194,122,.1)}
+.bst-item.on{background:linear-gradient(#ebc77e,#b98c40); color:#1d130c; border-left-color:#7a2c1c}
+.bst-count{margin-top:10px; padding:9px 10px; border:1px solid #4a382b; background:#120d0b; font-size:.92rem}
+.bst-count b{font-family:var(--f-head); letter-spacing:.1em; font-size:.85rem; color:#bda982; display:block; text-transform:uppercase}
+.bst-bar{height:6px; margin-top:6px; background:#2a1f19}
+.bst-bar i{display:block; height:100%; background:#c9a059}
+
+/* Libreta abierta */
+.book{
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border-radius:8px; min-width:0;
+  background:#d3bd8e; box-shadow:0 0 0 1px #000, 3px 0 0 -1px #c3ab78, 6px 0 0 -2px #b19a68, 0 12px 30px rgba(0,0,0,.75);
+}
+.pg{
+  position:relative; padding:28px 30px 34px; min-height:610px; color:#33241a; min-width:0;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(150,100,50,.26), transparent 36%),
+    radial-gradient(ellipse at 12% 90%, rgba(150,100,50,.22), transparent 40%),
+    radial-gradient(ellipse at 60% 55%, rgba(255,245,210,.4), transparent 60%),
+    repeating-linear-gradient(180deg, transparent 0 29px, rgba(98,74,44,.3) 29px 30px), #e8d8b0;
+}
+.pg.l{border-radius:8px 0 0 8px; box-shadow:inset -34px 0 34px -24px rgba(70,45,20,.55), inset 0 0 0 1px rgba(80,55,30,.3)}
+.pg.r{border-radius:0 8px 8px 0; box-shadow:inset 34px 0 34px -24px rgba(70,45,20,.55), inset 0 0 0 1px rgba(80,55,30,.3)}
+.rings{position:absolute; left:50%; top:0; bottom:0; width:0; z-index:3; pointer-events:none}
+.rings i{position:absolute; left:-17px; width:34px; height:11px; border-radius:6px; background:linear-gradient(#6b6b6b,#161616 55%,#555); box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.rings i:nth-child(1){top:11%} .rings i:nth-child(2){top:35%} .rings i:nth-child(3){top:59%} .rings i:nth-child(4){top:83%}
+.pg h3{font-family:var(--f-head); font-weight:700; font-size:1.65rem; line-height:1.05; letter-spacing:.04em; text-transform:uppercase; padding-right:70px}
+.pg .sub{font-family:var(--f-type); font-size:12px; letter-spacing:.06em; color:#6a5238; margin-top:3px}
+.form{display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 14px; margin-top:16px; font-family:var(--f-type); font-size:13.5px; line-height:1.35}
+.form dt{color:#6a5238; text-transform:uppercase; font-size:11.5px; letter-spacing:.05em; padding-top:2px; white-space:nowrap}
+.form dd{border-bottom:1px dotted #8b7351; padding-bottom:1px; min-width:0}
+.sec{margin-top:18px}
+.sec h4{font-family:var(--f-type); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#6a5238; border-bottom:1px solid #8b7351; padding-bottom:2px; margin-bottom:6px}
+.pg p{font-size:16.5px; line-height:30px}
+.hand{font-family:var(--f-hand); font-size:1.32rem; line-height:30px; color:#25283f}
+.pg ul.hand{list-style:none; padding:0}
+.pg ul.hand li::before{content:"\2022\00a0"}
+.stamp{
+  position:absolute; right:28px; top:26px; transform:rotate(7deg); border:3px double rgba(160,30,40,.8); color:rgba(160,30,40,.85);
+  font-family:var(--f-type); font-weight:700; font-size:.78rem; padding:4px 10px; letter-spacing:.16em; mix-blend-mode:multiply; text-align:center; line-height:1.2;
+}
+.photo{
+  position:relative; margin:8px auto 14px; max-width:430px; padding:12px 12px 10px; background:#f2e8cb; border:1px solid #6a553a;
+  box-shadow:2px 4px 8px rgba(0,0,0,.35); transform:rotate(-1deg);
+}
+.photo::before,.photo::after{content:""; position:absolute; width:74px; height:22px; background:rgba(230,215,160,.7); box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.photo::before{left:-20px; top:-6px; transform:rotate(-34deg)}
+.photo::after{right:-20px; bottom:-6px; transform:rotate(-34deg)}
+.photo svg{display:block; width:100%; height:auto}
+.photo figcaption{font-family:var(--f-hand); font-size:1.15rem; text-align:center; color:#25283f; margin-top:2px}
+.clip{position:absolute; right:18px; top:-10px; width:26px; height:70px; z-index:4}
+.known{display:flex; flex-wrap:wrap; gap:6px 8px}
+.known button{background:rgba(255,250,230,.5); border:1px dashed #6a5238; padding:1px 10px; cursor:pointer; font-family:var(--f-hand); font-size:1.2rem; color:#25283f}
+.known button:hover{background:rgba(255,250,230,.9)}
+
+/* Carrusel inferior */
+.reelwrap{display:flex; align-items:center; gap:8px; margin-top:14px; padding:10px 8px; border:1px solid #4a382b; background:#150f0c}
+.reelwrap > .arrow{flex:none; width:34px; height:34px; border-radius:50%; background:#2a1e17; border:1px solid #7a6140; color:var(--cream); cursor:pointer; font-size:20px; line-height:1}
+.reelwrap > .arrow:hover{background:#4a3324}
+.reel{flex:1; min-width:0; display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 4px 8px; scrollbar-width:thin}
+.rc{
+  flex:0 0 132px; scroll-snap-align:center; background:#1d1511; border:1px solid #4a382b; padding:8px 6px 8px; cursor:pointer; text-align:center; color:#cdbf9f;
+  font-family:var(--f-head); font-weight:600; font-size:.98rem; line-height:1.15;
+}
+.rc svg{display:block; width:100%; height:92px; background:#e8d8b0; margin-bottom:6px}
+.rc small{display:block; font-family:var(--f-type); font-size:10.5px; letter-spacing:.04em; color:#9c8a68; margin-top:3px}
+.rc:hover{border-color:#a98f60}
+.rc.on{border-color:#ebc77e; box-shadow:0 0 12px rgba(235,199,126,.45); color:#fff}
+
+@media (max-width:980px){
+  .bst-body{grid-template-columns:minmax(0,1fr)}
+  .bst-side{max-height:none}
+  .bst-side ul{grid-template-columns:repeat(auto-fill, minmax(170px, 1fr))}
+}
+@media (max-width:760px){
+  .book{grid-template-columns:minmax(0,1fr)}
+  .rings{display:none}
+  .pg{min-height:0; padding:24px 20px 28px}
+  .pg.l,.pg.r{border-radius:8px}
+  .pg.r{margin-top:8px}
+}
+
+</style>
+
+</head>
+<body>
+<div class="frame">
+  <svg class="bow" viewBox="0 0 128 110" aria-hidden="true">
+    <path d="M60 52 C34 18 6 22 8 48 C10 70 40 66 60 52Z" fill="#e6dcc3" stroke="#8c826c" stroke-width="2"/>
+    <path d="M62 52 C80 20 112 20 112 46 C112 70 82 68 62 52Z" fill="#efe6cf" stroke="#8c826c" stroke-width="2"/>
+    <path d="M60 54 C42 82 30 96 14 102 L30 86 L24 108 C44 98 56 80 62 58Z" fill="#e1d6b9" stroke="#8c826c" stroke-width="2"/>
+    <path d="M62 56 C70 80 84 96 104 106 L92 86 L110 92 C88 82 74 70 64 56Z" fill="#e1d6b9" stroke="#8c826c" stroke-width="2"/>
+    <path d="M24 36 C34 34 46 42 56 50 M92 34 C84 34 74 42 66 50 M30 56 C40 56 50 54 58 52" fill="none" stroke="#b8ac90" stroke-width="1.4"/>
+    <ellipse cx="61" cy="53" rx="10" ry="12" fill="#d9cdae" stroke="#8c826c" stroke-width="2"/>
+  </svg>
+  <svg class="locket" viewBox="0 0 82 112" aria-hidden="true">
+    <path d="M41 0 V30" stroke="#7d7566" stroke-width="3" stroke-dasharray="4 2"/>
+    <path d="M41 98 C8 74 4 54 14 42 C24 30 38 36 41 46 C44 36 58 30 68 42 C78 54 74 74 41 98Z" fill="#c9c1b0" stroke="#6e675a" stroke-width="2.2"/>
+    <path d="M41 88 C18 70 16 56 22 49 C29 42 38 46 41 54 C44 46 53 42 60 49 C66 56 64 70 41 88Z" fill="none" stroke="#8d8576" stroke-width="1.4"/>
+    <path d="M41 56 C34 62 34 70 41 76 C48 70 48 62 41 56Z" fill="#9b937f"/>
+    <circle cx="41" cy="30" r="5" fill="#b9b1a0" stroke="#6e675a" stroke-width="2"/>
+  </svg>
+
+  <div class="inner">
+    <header class="banner">
+      <div class="tower">
+        <svg viewBox="0 0 160 130" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Torre entre árboles al anochecer">
+          <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d15"/><stop offset="1" stop-color="#6d4a31"/></linearGradient></defs>
+          <rect width="160" height="130" fill="url(#skyg)"/>
+          <circle cx="122" cy="26" r="11" fill="#e9d5a6" opacity=".85"/>
+          <path d="M0 96 L16 62 L30 92 L44 56 L60 96 L74 70 L90 100 L110 66 L128 98 L146 72 L160 94 V130 H0Z" fill="#1c130d"/>
+          <path d="M62 130 V54 H74 V48 H80 V54 H86 V48 H92 V54 H98 V130Z" fill="#120b08"/>
+          <path d="M66 54 L80 28 L94 54Z" fill="#120b08"/>
+          <rect x="77" y="66" width="6" height="12" fill="#e4b565" opacity=".9"/>
+          <rect x="77" y="92" width="6" height="10" fill="#e4b565" opacity=".6"/>
+          <path d="M0 118 C30 108 60 120 90 112 C120 106 140 116 160 110 V130 H0Z" fill="#0d0806"/>
+        </svg>
+      </div>
+      <div class="titlebox">
+        <div>
+          <h1>Atlas de Valdoria</h1>
+          <p>Suplemento cartográfico de The Fang Gazette</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Secciones del atlas">
+      <button data-tab="mapa" id="t-mapa">Mapa</button>
+      <button data-tab="cronologia" id="t-cronologia">Cronología</button>
+      <button data-tab="relaciones" id="t-relaciones">Relaciones</button>
+      <button data-tab="personajes" id="t-personajes">Personajes</button>
+      <button data-tab="bestiario" id="t-bestiario">Bestiario</button>
+    </nav>
+
+    <div class="cols" id="cols">
+      <aside class="side">
+        <section class="log" aria-label="Novedades del atlas">
+          <h3>Novedades</h3>
+          <ul>
+            <li><b>Año 1042.</b> Nuevo Bestiario: veintiún registros con ficha y boceto.</li>
+            <li><b>Nuevos reinos:</b> Vaelmoor y Skaldheim al norte, Selmara y Auréa en la costa, y tres islas.</li>
+            <li><b>Halternak</b> sustituye al nombre antiguo del complejo bajo Karn-Dur.</li>
+            <li><b>Kokoa</b> abre puesto en la feria de San Valerio.</li>
+          </ul>
+          <svg class="candle" viewBox="0 0 58 104" aria-hidden="true">
+            <path d="M29 4 C22 14 24 22 29 26 C34 22 36 14 29 4Z" fill="#e9b45a" stroke="#7a4a1c" stroke-width="1.4"/>
+            <rect x="24" y="28" width="10" height="34" fill="#efe6cf" stroke="#8c826c" stroke-width="1.6"/>
+            <path d="M12 62 H46 L42 68 H16Z M26 68 V92 M18 92 H40 L44 100 H14Z" fill="#6b4a2c" stroke="#2a1b10" stroke-width="1.6"/>
+            <path d="M12 62 C6 62 6 52 14 52 M46 62 C52 62 52 52 44 52" fill="none" stroke="#2a1b10" stroke-width="1.8"/>
+          </svg>
+        </section>
+        <section class="tomo" aria-label="Pasar de sección">
+          <svg viewBox="0 0 204 120" role="img" aria-label="Libro abierto">
+            <path d="M8 18 L100 24 V112 L8 106Z" fill="#d9c59a" stroke="#2a1b10" stroke-width="3"/>
+            <path d="M196 18 L104 24 V112 L196 106Z" fill="#e6d6ae" stroke="#2a1b10" stroke-width="3"/>
+            <path d="M104 22 V112" stroke="#2a1b10" stroke-width="4"/>
+            <rect x="22" y="38" width="62" height="42" fill="#8b6a46" stroke="#2a1b10" stroke-width="2"/>
+            <path d="M22 80 L40 56 L52 70 L64 50 L84 80Z" fill="#4a3322"/>
+            <rect x="120" y="38" width="62" height="42" fill="#7a5a3a" stroke="#2a1b10" stroke-width="2"/>
+            <circle cx="151" cy="58" r="12" fill="none" stroke="#e9d5a6" stroke-width="2"/>
+            <path d="M22 90 H84 M22 98 H70 M120 90 H182 M120 98 H168" stroke="#7a6445" stroke-width="2"/>
+            <path d="M178 16 V40 L186 33 L194 40 V18" fill="#8a1f2b" stroke="#2a1b10" stroke-width="1.6"/>
+          </svg>
+          <div class="pages"><button type="button" id="prevtab" aria-label="Sección anterior">&larr; Anterior</button><button type="button" id="nexttab" aria-label="Sección siguiente">Siguiente &rarr;</button></div>
+        </section>
+      </aside>
+
+      <main class="page">
+        <svg class="vine" viewBox="0 0 150 150" aria-hidden="true">
+          <g fill="none" stroke="#5d4a3a" stroke-width="1.6" stroke-linecap="round">
+            <path d="M148 10 C120 14 96 30 84 56 C74 76 76 100 92 112 C106 122 126 114 128 98 C130 84 116 78 106 86 C100 92 102 100 108 100"/>
+            <path d="M148 40 C132 40 120 46 112 56 M148 70 C138 70 130 74 124 80 M84 56 C70 52 56 54 46 62 M84 56 C84 42 90 32 100 26"/>
+            <path d="M46 62 C40 56 30 56 24 62 C30 68 40 68 46 62Z M100 26 C96 18 100 10 108 8 C112 16 108 24 100 26Z M112 56 C112 48 118 42 126 42 C126 50 120 56 112 56Z"/>
+            <circle cx="106" cy="92" r="3"/>
+          </g>
+        </svg>
+
+        <section class="view" id="v-mapa">
+          <header>
+            <h2>Valdoria y las tierras vecinas</h2>
+            <p class="lead">Del hielo de Vaelmoor a las dunas de Arakesh, y de los arrecifes de Selmara a las islas de la Mascarada. Activa las capas y toca cualquier lugar o personaje para leer su ficha.</p>
+          </header>
+          <div class="bar" role="group" aria-label="Capas del mapa">
+            <button class="chip" data-layer="regiones" aria-pressed="true">Territorios</button>
+            <button class="chip" data-layer="rutas" aria-pressed="true">Caminos y vuelos</button>
+            <button class="chip" data-layer="malditas" aria-pressed="true">Tierras malditas</button>
+            <button class="chip" data-layer="gente" aria-pressed="true">Personajes</button>
+          </div>
+          <div class="mapbox"><div class="mapscroll"><svg id="map" viewBox="-130 -250 1260 980" role="img" aria-label="Mapa ilustrado de Valdoria y las tierras vecinas"></svg></div></div>
+          <aside class="sunk" id="mappanel" aria-live="polite" style="margin-top:16px"></aside>
+          <ul class="legend">
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="route r-merc"/></svg>Camino de los Mercaderes</li>
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="route r-polvo"/></svg>Ruta del Polvo (caravanas)</li>
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="route r-ceniza"/></svg>Senda de las Cenizas (Mikah)</li>
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="route r-vuelo"/></svg>Vuelo de los dragones de sombra</li>
+            <li><svg viewBox="0 0 44 16"><rect x="4" y="1" width="36" height="14" class="cursed"/></svg>Tierra maldita</li>
+            <li><svg viewBox="0 0 44 16"><rect x="4" y="1" width="36" height="14" class="cursed clean"/></svg>Tierra purificada</li>
+          </ul>
+          <div class="flags" id="flags"></div>
+          <div class="places"><span class="lab">Ir a un lugar</span><div class="bar" id="placenav"></div></div>
+        </section>
+
+        <section class="view" id="v-cronologia" hidden>
+          <header>
+            <h2>Guerras y sucesos</h2>
+            <p class="lead">Años de la Era del Reino. Hoy es el año 1042. La regla comprime los diez primeros siglos para que quepa lo que ocurre ahora.</p>
+          </header>
+          <div class="sunk ruler"><div class="mapscroll"><svg id="ruler" viewBox="0 0 1000 78" role="img" aria-label="Regla del tiempo"></svg></div></div>
+          <div class="bar" role="group" aria-label="Filtrar por tipo" id="filters"></div>
+          <ol class="tl" id="tl"></ol>
+        </section>
+
+        <section class="view" id="v-relaciones" hidden>
+          <header>
+            <h2>Quién se lleva con quién</h2>
+            <p class="lead">Elige un nombre para ver solo sus vínculos. Cambia a la vista de potencias para ver los bandos del continente.</p>
+          </header>
+          <div class="bar" role="group" aria-label="Vista de relaciones">
+            <button class="chip" data-mode="pj" aria-pressed="true">Personajes</button>
+            <button class="chip" data-mode="reinos" aria-pressed="false">Reinos y potencias</button>
+          </div>
+          <div class="mapbox"><div class="mapscroll"><svg id="rel" viewBox="0 0 1000 780" role="img" aria-label="Mapa de relaciones y enemistades"></svg></div></div>
+          <aside class="sunk" id="relpanel" aria-live="polite" style="margin-top:16px"></aside>
+          <ul class="legend">
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="edge e-afecto"/></svg>Afecto o alianza</li>
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="edge e-enemistad"/></svg>Enemistad</li>
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="edge e-rivalidad"/></svg>Rivalidad, a menudo juguetona</li>
+            <li><svg viewBox="0 0 44 16"><path d="M2,8 H42" class="edge e-trato"/></svg>Trato, favor o deuda</li>
+          </ul>
+        </section>
+
+        <section class="view" id="v-personajes" hidden>
+          <header>
+            <h2>Quién es quién</h2>
+            <p class="lead">Veinte vecinos de Valdoria y sus alrededores, con su reino, su raza, su don y el titular que más les pega.</p>
+          </header>
+          <div class="cards" id="cards"></div>
+        </section>
+      </main>
+    </div>
+
+    <section class="view" id="v-bestiario" hidden style="margin-top:0"></section>
+
+    <div class="thumbs" id="thumbs" aria-hidden="true"></div>
+    <p class="foot">Atlas compilado por la redacción de The Fang Gazette. Lo que aquí falta sigue siendo rumor, y los rumores no se imprimen como hechos.</p>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4"/>
+    </filter>
+    <pattern id="inkhatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#3a2818" stroke-width=".9" opacity=".55"/>
+    </pattern>
+  </defs>
+</svg>
+
+<script>
+(function(){
+'use strict';
+var A=window.A=window.A||{};
+var NS='http://www.w3.org/2000/svg';
+A.NS=NS;
+A.$=function(s,r){return (r||document).querySelector(s);};
+A.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+A.esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+A.el=function(tag,attrs,parent){
+  var e=document.createElementNS(NS,tag);
+  if(attrs){for(var k in attrs){e.setAttribute(k,attrs[k]);}}
+  if(parent){parent.appendChild(e);}
+  return e;
+};
+A.rng=function(seed){var s=seed>>>0;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
+A.smooth=function(pts,closed){
+  var n=pts.length,d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+  function g(i){return closed?pts[(i+n)%n]:pts[Math.max(0,Math.min(n-1,i))];}
+  var last=closed?n:n-1;
+  for(var i=0;i<last;i++){
+    var p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+  }
+  return d+(closed?'Z':'');
+};
+A.rough=function(pts,amp,seed){
+  var r=A.rng(seed),out=[],n=pts.length;
+  for(var i=0;i<n;i++){
+    var a=pts[i],b=pts[(i+1)%n];out.push(a);
+    var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,k=Math.floor(len/42);
+    for(var j=1;j<=k;j++){var t=j/(k+1),o=(r()-.5)*2*amp;out.push([a[0]+dx*t+nx*o,a[1]+dy*t+ny*o]);}
+  }
+  return out;
+};
+A.blob=function(cx,cy,rx,ry,seed){
+  var r=A.rng(seed),pts=[],n=10;
+  for(var i=0;i<n;i++){var a=i/n*Math.PI*2,k=.78+r()*.4;pts.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k]);}
+  return pts;
+};
+A.inPoly=function(x,y,poly){
+  var c=false;
+  for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+    var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi){c=!c;}
+  }
+  return c;
+};
+A.scatter=function(poly,count,seed,minD,avoid){
+  var r=A.rng(seed),xs=poly.map(function(p){return p[0];}),ys=poly.map(function(p){return p[1];});
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  var pts=[],tries=0;
+  while(pts.length<count&&tries<count*80){
+    tries++;
+    var x=x0+r()*(x1-x0),y=y0+r()*(y1-y0);
+    if(!A.inPoly(x,y,poly)){continue;}
+    var bad=false,i;
+    for(i=0;i<avoid.length;i++){if(Math.hypot(avoid[i][0]-x,avoid[i][1]-y)<30){bad=true;break;}}
+    if(bad){continue;}
+    for(i=0;i<pts.length;i++){if(Math.hypot(pts[i][0]-x,pts[i][1]-y)<minD){bad=true;break;}}
+    if(bad){continue;}
+    pts.push([x,y]);
+  }
+  return pts.sort(function(a,b){return a[1]-b[1];});
+};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A=window.A||{};
+
+A.FAC={
+  valdoria:{n:'Reino de Valdoria',c:'--garnet'},
+  arakesh:{n:'Sultanato de Arakesh',c:'--ocre'},
+  cobre:{n:'Puerto Cobre, ciudad libre',c:'--copper'},
+  cristal:{n:'Alquimistas Grises',c:'--steel'},
+  cofradia:{n:'Cofradía del Cuervo Negro',c:'--shadow'},
+  vaelmoor:{n:'Vaelmoor, Reino de las Noches Largas',c:'--violet'},
+  skaldheim:{n:'Skaldheim, Reino de los Escaldos',c:'--ice'},
+  selmara:{n:'Selmara, Reino de las Sirenas',c:'--teal'},
+  aurea:{n:'Auréa, la Costa Dorada',c:'--rose'},
+  mascarada:{n:'Archipiélago de la Mascarada',c:'--lilac'},
+  esporada:{n:'Isla Esporada',c:'--lime'},
+  halternak:{n:'Halternak',c:'--iron'},
+  libre:{n:'Tierras sin reino',c:'--moss'},
+  cielos:{n:'Los Cielos',c:'--paper-3',t:'--ink'}
+};
+
+A.PLACES=[
+  {id:'valdoria',name:'Reino de Valdoria',kind:'Reino',fac:'valdoria',col:'--garnet',seed:11,
+   poly:[[60,205],[230,198],[330,203],[430,198],[470,250],[482,330],[456,392],[330,400],[230,420],[120,430],[50,400]],
+   who:['nina','erika','celeste','freya'],
+   blurb:'El reino más extenso del oeste. Su corte vive en Aurelia y paga los banquetes con oro y las deudas con favores. Lo cruza el Camino de los Mercaderes, que lleva el grano del interior hasta el mar.',
+   head:'El rey anuncia nuevos tributos para financiar la reconstrucción del castillo'},
+  {id:'aurelia',name:'Aurelia',kind:'Capital y puerto',fac:'valdoria',sym:'city',x:135,y:342,lab:'Aurelia',ld:[16,5,'start'],who:['nina'],
+   blurb:'Capital y puerto de Valdoria. Los pintores de la nobleza, las tabernas del muelle y los banquetes de los grandes señores comparten calle, y todos conocen a Nina. Desde sus muelles se ven los arrecifes de Selmara.',
+   head:'La Voz de Seda deja a la corte sin habla'},
+  {id:'brezal',name:'Aldea de Brezal',kind:'Aldea',fac:'valdoria',sym:'village',x:300,y:285,lab:'Brezal',ld:[-15,5,'end'],who:['erika','freya'],
+   blurb:'Aldea de huertos y chimeneas. Su cocina más famosa tiene siempre un cuenco para quien llega. Un molino viejo a las afueras guarda una luz encendida toda la noche. Queda a un día del Valle de las Espinas.',
+   head:'El molino viejo de Brezal tiene una luz encendida toda la noche'},
+  {id:'alvareda',name:'Casa Alvareda',kind:'Castillo',fac:'valdoria',sym:'castle',x:375,y:245,lab:'Casa Alvareda',ld:[16,5,'start'],who:['celeste'],
+   blurb:'Familia noble de Valdoria. Su torre este tiene un jardín de rosas que nadie más cuida, y una niña que casi nunca sale. Una cría de dragón se ha acostumbrado a dormir allí.',
+   head:'Un dragón pequeño aparece dormido en un jardín de rosas'},
+  {id:'campo',name:'Campo de San Valerio',kind:'Feria',fac:'libre',sym:'tent',x:478,y:316,lab:'San Valerio',ld:[-16,5,'end'],who:['kokoa'],
+   blurb:'Explanada junto al Río Cobre donde se celebra la feria de San Valerio. Es el cruce del Camino de los Mercaderes y la Ruta del Polvo, y el sitio donde primero se huele una guerra: los precios suben antes que las banderas. Kokoa tiene aquí su puesto de abalorios.',
+   head:'La feria de San Valerio atrae a cientos de visitantes'},
+  {id:'hojarasca',name:'Bosque de Hojarasca',kind:'Bosque',fac:'libre',col:'--ocre',seed:23,
+   poly:[[300,410],[380,395],[470,410],[500,470],[470,535],[380,545],[310,520],[285,460]],who:['onix'],
+   blurb:'Bosque de hojas ocres que no caen nunca del todo, entre Valdoria y Puerto Cobre. Su camino es el más bromeado del continente: los carteles cambian de sitio y las riendas se atan solas.',
+   head:'Desaparecen tres carretas de cerveza en el camino de los mercaderes'},
+  {id:'puertocobre',name:'Puerto Cobre',kind:'Ciudad libre',fac:'cobre',sym:'city',x:410,y:568,lab:'Puerto Cobre',ld:[-16,5,'end'],who:['abril','splash','ded'],
+   blurb:'Ciudad libre desde la Carta Libre del año 124. Mercaderes, muelles y callejones donde pasan cosas que ningún registro recoge. Aquí tiene su carnicería Jack, que recogió a Splash, y aquí se cruzan los pícaros más listos del sur.',
+   head:'Los guardias de Puerto Cobre amanecen con las botas atadas'},
+  {id:'umbria',name:'Fortaleza Umbría',kind:'Fortaleza',fac:'cofradia',sym:'fortress',x:555,y:150,lab:'Fortaleza Umbría',ld:[16,5,'start'],who:['zeyn'],
+   blurb:'Fortaleza de las Montañas Negras. Bajo ella hay cuevas que ningún mapa recoge, donde la Cofradía del Cuervo Negro guarda sus cargamentos y a sus tres dragones de sombra.',
+   head:'Una tormenta sin lluvia sobrevuela el camino de los mercaderes'},
+  {id:'montanas',name:'Montañas Negras',kind:'Cordillera',fac:'libre',col:'--ink-soft',seed:31,sym:'dragon',x:300,y:142,lab:'Guarida del dragón',ld:[0,28,'middle'],who:[],empty:'Nadie vive aquí por gusto. Los que lo hacen tienen escamas.',
+   poly:[[230,100],[380,80],[520,95],[640,100],[670,170],[560,200],[430,185],[300,192],[240,160]],
+   blurb:'Cordillera entre Valdoria y los reinos de invierno. Guarda la fortaleza Umbría, las ruinas de Karn-Dur, el complejo de Halternak y a un dragón que no es de la Cofradía y que no ha pedido permiso a nadie para vivir ahí.',
+   head:'¡El dragón de las Montañas Negras vuelve a sembrar el pánico!'},
+  {id:'halternak',name:'Halternak',kind:'Complejo secreto',fac:'halternak',sym:'gear',x:420,y:128,lab:'Halternak',ld:[0,-20,'middle'],who:['splash','ded','freya'],
+   blurb:'Complejo subterráneo bajo las ruinas de Karn-Dur. Una facción rebelde de los Alquimistas Grises lo levantó para fabricar criaturas a su antojo: homúnculos, forjados y bestias remendadas. Un incendio lo dejó medio vacío en el año 1041, y por sus pasillos solo quedan ecos y pesadillas ajenas.',
+   head:'Un humo sin fuego sale de las ruinas de Karn-Dur'},
+  {id:'cristal',name:'Torre de Cristal',kind:'Torre y territorio',fac:'cristal',col:'--steel',seed:41,sym:'crystal',x:810,y:205,lab:'Torre de Cristal',ld:[0,30,'middle'],who:['lucas','yeremy'],
+   poly:[[690,130],[780,110],[890,150],[910,240],[880,300],[780,300],[700,250]],
+   blurb:'Territorio de los Alquimistas Grises, que viven fuera de toda guerra desde el Pacto del Cristal. Su torre brilla de noche, y de día vibra cuando el Hijo del Matraz tiene una rabieta. Yeremy pasa a menudo para consultar sus archivos.',
+   head:'Un alquimista asegura haber encontrado la fórmula de la eterna juventud'},
+  {id:'arakesh',name:'Sultanato de Arakesh',kind:'Reino',fac:'arakesh',col:'--ocre',seed:51,
+   poly:[[600,330],[700,300],[830,300],[960,340],[960,560],[820,610],[680,590],[590,520],[575,430]],who:['saul'],
+   blurb:'Reino de dunas, caravanas y pozos. Allí nace el polvo de luna y allí se juega la Esfera de Arena. Vive de vender lo que tiene y de cobrar lo que nadie más tiene.',
+   head:'Arakesh limita la venta de polvo de luna: Valdoria frunce el ceño'},
+  {id:'coliseo',name:'Coliseo de la Esfera',kind:'Arena de juego',fac:'arakesh',sym:'dome',x:760,y:432,lab:'Coliseo de la Esfera',ld:[0,30,'middle'],who:['saul'],
+   blurb:'Gradas de arenisca donde se juega la Esfera de Arena: dos equipos, una pelota de cuero y una red sobre la arena. Cada gol de Saúl se celebra dos veces, por si era un espejismo.',
+   head:'El Corredor de las Dunas gana la Copa de Arena'},
+  {id:'plumas',name:'Bosque de Plumas',kind:'Bosque',fac:'libre',col:'--moss',seed:61,
+   poly:[[120,440],[200,425],[270,450],[280,520],[230,570],[150,545],[105,490]],who:['mikah'],
+   blurb:'Bosque sin reino donde caen plumas blancas. Los clérigos lo evitan y los niños dejan flores en el borde. Aquí vaga Mikah entre una tierra maldita y la siguiente.',
+   head:'Llueve ceniza blanca en el Bosque de Plumas: el ángel llora'},
+  {id:'espinas',name:'Valle de las Espinas',kind:'Tierra purificada',fac:'valdoria',status:'Purificada',cursed:true,sym:'burst',x:225,y:258,rx:34,ry:28,seed:71,lab:'Valle de las Espinas',ld:[0,-38,'middle'],who:[],empty:'Los vecinos de Brezal vuelven a sembrar aquí, con cuidado.',
+   blurb:'Maldición de la Guerra de las Maldiciones, limpiada en el año 1041. Fue la primera pluma blanca de Mikah. Ahora crecen malas hierbas, y todos las cuidan como si fueran flores.',
+   head:'Llueve ceniza blanca sobre el Valle de las Espinas: el ángel llora y la tierra respira'},
+  {id:'yermo',name:'Yermo de Ceniza',kind:'Tierra maldita',fac:'libre',status:'Maldita',cursed:true,sym:'burst',x:545,y:325,rx:44,ry:34,seed:81,lab:'Yermo de Ceniza',ld:[0,-44,'middle'],who:[],empty:'Nadie vive aquí. Los pájaros tampoco.',
+   blurb:'Llanura gris entre Valdoria y Arakesh. Las caravanas del polvo la bordean a un día de camino. Es la siguiente parada de Mikah, que todavía no ha reunido el valor.',
+   head:'Las caravanas rodean el Yermo de Ceniza: «Mejor dos días de más»'},
+  {id:'marjal',name:'Marjal del Lamento',kind:'Tierra maldita',fac:'libre',status:'Maldita',cursed:true,sym:'burst',x:525,y:500,rx:40,ry:30,seed:91,lab:'Marjal del Lamento',ld:[0,50,'middle'],who:[],empty:'Nadie vive aquí. Se oye algo parecido a un llanto cuando sube la niebla.',
+   blurb:'Pantano de niebla que repite lo que se dice en voz alta. Quien entra con una pena sale con dos. Mikah sabe que le hará falta llorar más de una vez.',
+   head:'Un viajero jura que el Marjal del Lamento le devolvió su propio estornudo'},
+
+  /* Reinos de invierno */
+  {id:'vaelmoor',name:'Vaelmoor',kind:'Reino de invierno',fac:'vaelmoor',col:'--violet',seed:101,
+   poly:[[60,-70],[90,-170],[190,-225],[300,-215],[400,-225],[470,-170],[480,-70],[450,10],[360,50],[250,40],[160,95],[85,60]],who:['alaric','yuki'],
+   blurb:'Reino fronterizo entre bosques eternos y montañas heladas, donde el sol casi no sale. Su corte es vampírica y muy educada. Rigen tres normas: la Ley del Heredero Único (solo hereda el primogénito legítimo y los demás hijos se «entregan al río»), el Diezmo de Sangre (se bebe solo con contrato) y el Silencio de Nieve (después del toque de queda nadie alza la voz).',
+   head:'La corte de Vaelmoor guarda un silencio de nieve tras el toque de queda'},
+  {id:'corte',name:'Castillo Real de Vaelmoor',kind:'Castillo',fac:'vaelmoor',sym:'castle',x:390,y:-115,lab:'Castillo Real',ld:[16,5,'start'],who:[],empty:'Viven los reyes y una reina que prefiere no recordar ciertos años.',
+   blurb:'Sede de la corte de Vaelmoor. Sus salones se iluminan con velas negras y las ceremonias empiezan después de medianoche. La reina recibe aquí a los embajadores y finge no reconocer a nadie.',
+   head:'La reina de Vaelmoor niega conocer al lobo que irrumpió en los jardines'},
+  {id:'silverfang',name:'Castillo Silverfang',kind:'Castillo',fac:'vaelmoor',sym:'castle',x:205,y:-70,lab:'Silverfang',ld:[-16,5,'end'],who:['alaric'],
+   blurb:'Castillo perdido entre los árboles, lejos de la corte. Alaric lo llena de cuadernos, viales y especímenes. Duerme poco y trabaja de noche, y quien llama a su puerta suele salir con una pregunta nueva.',
+   head:'El heredero de Vaelmoor publica su catálogo de criaturas no muertas'},
+  {id:'bosqueterno',name:'Bosques Eternos',kind:'Bosque',fac:'vaelmoor',col:'--moss',seed:111,
+   poly:[[100,-140],[200,-180],[290,-150],[300,-60],[240,0],[140,10],[90,-60]],who:['yuki'],
+   blurb:'Bosque de pinos oscuros donde la nieve no termina de cuajar ni de derretirse. En sus márgenes vive Yuki, que roba lo justo, aprende de los lobos y vigila el castillo de su hermano desde lejos.',
+   head:'Un lobo de melena rubia merodea el Bosque Eterno'},
+  {id:'skaldheim',name:'Skaldheim',kind:'Reino de invierno',fac:'skaldheim',col:'--ice',seed:121,
+   poly:[[520,-210],[640,-235],[760,-220],[870,-170],[930,-90],[920,-10],[850,50],[760,70],[690,30],[600,40],[530,-10],[510,-100]],who:['rud','kurt'],
+   blurb:'Fiordos, tundra y ciudades de piedra con hogueras, gobernado por un Consejo de Cantores. Tres normas: el Fuego Común (ninguna hoguera se apaga si hay un viajero a la vista), la Canción Jurada (un juramento cantado obliga como un contrato) y el Derecho al Ruido (en fiesta hay tambores hasta el alba).',
+   head:'Skaldheim enciende el Fuego Común para recibir a la nueva estación'},
+  {id:'skaldborg',name:'Skaldborg',kind:'Ciudad de escaldos',fac:'skaldheim',sym:'hall',x:720,y:-100,lab:'Skaldborg',ld:[0,-18,'middle'],who:['rud','kurt','ded'],
+   blurb:'Capital de piedra y madera con un salón por calle. La Taberna del Tambor Roto es el escenario favorito de Rud y Kurt, y el Consejo de Cantores los multó dos veces por exceso de entusiasmo y una vez por exceso de talento.',
+   head:'Dos juglares llenan de ruido el Salón de Skaldborg hasta el amanecer'},
+
+  /* Costa e islas */
+  {id:'selmara',name:'Selmara',kind:'Reino de las Sirenas',fac:'selmara',col:'--teal',seed:131,sea:true,sym:'shell',x:-35,y:345,lab:'Selmara',ld:[0,52,'middle'],
+   poly:[[-100,285],[-35,255],[30,285],[45,345],[22,410],[-48,432],[-105,385]],who:['nina'],
+   blurb:'Ciudad de coral y lagunas en el mar de Plata, frente a Aurelia. Las sirenas pagan sus deudas cantando y no pueden cantar para otro mientras deban. Rigen la Deuda de Voz, la Veda del Puerto (nadie hechiza en puerto ajeno sin licencia) y la Orilla Seca (las disputas se resuelven en la orilla, nunca en el agua).',
+   head:'Selmara cobra una deuda en forma de canción de cuna'},
+  {id:'aurea',name:'Auréa',kind:'Costa Dorada',fac:'aurea',col:'--rose',seed:141,
+   poly:[[560,600],[680,585],[820,600],[960,555],[1015,630],[955,700],[800,712],[660,700],[575,665]],who:['atsuo'],
+   blurb:'Litoral cálido de palacios, terrazas y fiestas, gobernado por un Consejo de Casas. Sus normas: el Derecho al Capricho (nadie responde ante la ley por sus amores mientras no haya engaño), la Suntuosidad (a la corte solo se entra con elegancia) y la Cuenta de Plata (toda fiesta se paga el mismo día).',
+   head:'Auréa estrena temporada de fiestas: «Se paga hoy, se baila hoy»'},
+  {id:'villaaurea',name:'Villa Auréa',kind:'Ciudad costera',fac:'aurea',sym:'city',x:760,y:655,lab:'Villa Auréa',ld:[0,30,'middle'],who:['atsuo'],
+   blurb:'Ciudad de balcones, espejos y música. Aquí vive Atsuo, el dandi más comentado de la costa, y aquí se estrenan las modas que dos meses después llegan a Aurelia.',
+   head:'El dandi de la Costa Dorada estrena capa de plumas: «Mi espejo la aprobó»'},
+  {id:'mascarada',name:'Archipiélago de la Mascarada',kind:'Islas de niebla',fac:'mascarada',col:'--lilac',seed:151,
+   blobs:[[1040,380,34,26,3],[1092,442,28,22,5],[1046,502,32,24,7]],who:['lexie'],
+   blurb:'Islas de niebla y colores gobernadas por hadas bajo la Reina de las Mil Caras, de quien nadie conoce el verdadero rostro. Rigen la Cara Prestada (al crepúsculo todos llevan máscara), el Favor Eterno (un favor concedido es una deuda sin caducidad) y la Mentira Limpia (mentir no es delito, que te descubran dos veces sí).',
+   head:'La Reina de las Mil Caras aparece con una cara nueva y nadie se atreve a opinar'},
+  {id:'espejo',name:'Isla del Espejo',kind:'Isla',fac:'mascarada',sym:'mask',x:1092,y:442,lab:'Isla del Espejo',ld:[0,-30,'middle'],who:['lexie'],
+   blurb:'Isla con un lago tan quieto que devuelve la cara que uno desearía tener. Lexie nació en estas orillas y se pasó la infancia probándose rostros.',
+   head:'Un lago devuelve la cara equivocada y las hadas lo celebran'},
+  {id:'esporada',name:'Isla Esporada',kind:'Reino de los Micelios',fac:'esporada',col:'--lime',seed:161,
+   blobs:[[200,660,95,34,9]],sym:'mush',x:200,y:652,lab:'Isla Esporada',ld:[0,36,'middle'],who:[],empty:'Los micelios se reparten por toda la isla y la mayoría no son personas con nombre, sino con red.',
+   blurb:'Isla pantanosa cubierta de moho y gobernada por el Micelio Madre, una red viva bajo tierra. Sus normas: la Ley de la Red (nada se desperdicia y los muertos vuelven a la tierra), las Esporas Selladas (ninguna espora sale sin permiso) y el Derecho de Brotar (nadie es expulsado mientras tenga un brote vivo). Rud nació aquí.',
+   head:'El Micelio Madre exige que las esporas rojas dejen de viajar sin permiso'}
+];
+
+A.KIND={guerra:['Guerra','--garnet'],magia:['Magia y criaturas','--steel'],paz:['Pactos y paz','--moss'],suceso:['Suceso','--ocre']};
+
+A.EVENTS=[
+  {id:'fundacion',y:0,t:'Se funda el reino de Valdoria',k:'suceso',at:['valdoria','aurelia'],
+   x:'Los primeros señores levantan Aurelia en la costa oeste y juran el Primer Pacto de la Corona. Los años se cuentan desde esa fecha.'},
+  {id:'tributos',y:118,y2:124,t:'Guerra de los Tres Tributos',k:'guerra',at:['valdoria','puertocobre','campo'],
+   x:'Los mercaderes del sur se niegan a pagar tres impuestos nuevos y cierran el puerto a los barcos del rey. Tras seis años de asedios y bloqueos, la Corona firma la Carta Libre y Puerto Cobre se gobierna a sí misma desde entonces.'},
+  {id:'pacto',y:340,t:'Pacto del Cristal',k:'paz',at:['cristal','valdoria'],
+   x:'Los alquimistas expulsados de la corte levantan la Torre de Cristal y prometen no tomar partido en ninguna guerra. A cambio, la Corona promete no cruzar su umbral.'},
+  {id:'caravanas',y:412,y2:419,t:'Guerra de las Caravanas',k:'guerra',at:['arakesh','campo','valdoria'],
+   x:'Arakesh cierra los pozos del desierto a las caravanas valdorianas y Valdoria cierra sus ferias a la sal del sur. Siete años de rutas cortadas acaban con el Tratado de la Sal, que fija los pozos y los peajes que todavía se pagan.'},
+  {id:'rio',y:495,t:'Un niño lobo llega con el río',k:'suceso',at:['vaelmoor','bosqueterno'],
+   x:'Una aldeana halla entre los juncos a un recién nacido de pelo claro. Lo llama Yuki y lo cría como suyo. Nadie en la corte pregunta por qué la reina ha dejado de salir.'},
+  {id:'alaricnace',y:508,t:'Nace Alaric Silverfang',k:'suceso',at:['vaelmoor','corte'],
+   x:'Vaelmoor celebra como un milagro al primogénito legítimo de los reyes: pelo negro como una noche sin luna y ojos rojos que parecen guardar mil batallas.'},
+  {id:'diezmo',y:703,y2:709,t:'Guerra del Diezmo de Sangre',k:'guerra',at:['vaelmoor','skaldheim','skaldborg'],
+   x:'Skaldheim se niega a entregar aldeanos de contrato a la nobleza vampírica de Vaelmoor. Seis inviernos de escaramuzas en los bosques acaban con un tratado que fija la frontera en el río helado.'},
+  {id:'mareas',y:786,y2:791,t:'Guerra de las Mareas',k:'guerra',at:['selmara','aurea','aurelia'],
+   x:'Las sirenas de Selmara retiran la licencia de canto a los puertos de Auréa y Aurelia, y las fiestas se quedan sin música. Cinco años después se acuerda la Veda del Puerto.'},
+  {id:'maldiciones',y:871,y2:880,t:'Guerra de las Maldiciones',k:'guerra',at:['yermo','marjal','espinas','cristal'],
+   x:'Los hechiceros de la Torre y los clérigos de los Cielos se lanzan maldiciones durante nueve años. La guerra termina por cansancio y deja siete tierras malditas que ninguna bendición ha logrado limpiar.'},
+  {id:'polvo',y:955,y2:963,t:'Guerra del Polvo de Luna',k:'guerra',at:['arakesh','valdoria','umbria'],
+   x:'Valdoria prohíbe el polvo de luna y Arakesh sigue vendiéndolo. Los contrabandistas ganan la guerra sin pelear: de ella nace la Cofradía del Cuervo Negro, que desde entonces mueve el polvo por los caminos que nadie vigila.'},
+  {id:'mascaras',y:984,y2:987,t:'Guerra de las Máscaras',k:'guerra',at:['mascarada','aurea','esporada'],
+   x:'Una deuda de favores sin pagar enfrenta a las hadas con la Costa Dorada. La guerra dura tres años y se resuelve cuando nadie sabe ya qué cara llevaba cada bando.'},
+  {id:'karn',y:1018,y2:1021,t:'Saqueo de Karn-Dur',k:'guerra',at:['montanas','umbria'],
+   x:'Valdoria y Arakesh, aliadas por única vez, asaltan Karn-Dur, la fortaleza de los señores de la montaña. Tres años después solo queda ruina, y las Montañas Negras tienen un silencio nuevo.'},
+  {id:'huevos',y:1020,t:'Zeyn encuentra tres huevos de dragón',k:'magia',at:['umbria','montanas'],
+   x:'Entre las ruinas de Karn-Dur, la capitana Zeyn salva tres huevos negros que la guerra no consiguió romper. Los lleva a las cuevas bajo Fortaleza Umbría, donde se mantienen tibios sin fuego alguno.'},
+  {id:'halt',y:1022,t:'Se funda Halternak',k:'magia',at:['halternak','montanas'],
+   x:'Alquimistas rebeldes, expulsados de la Torre de Cristal, excavan bajo las ruinas de Karn-Dur un complejo para crear vida a su gusto. Lo llaman Halternak y lo mantienen en secreto.'},
+  {id:'ded',y:1035,t:'Ded escapa de Halternak',k:'suceso',at:['halternak','puertocobre'],
+   x:'Una niña forjada con engranajes y carne cruza el túnel prohibido a los diez años y llega a la superficie. Lleva en las venas la sangre de quien la salvó.'},
+  {id:'lucas',y:1031,t:'Nace el Hijo del Matraz',k:'magia',at:['cristal'],
+   x:'Un hechicero de la Torre de Cristal crea a Lucas en un laboratorio. Los Alquimistas Grises no se ponen de acuerdo sobre si es un tesoro o un error, y por eso nadie se atreve a negarle un capricho.'},
+  {id:'nina',y:1033,t:'Nina sube del puerto a la corte',k:'suceso',at:['aurelia','selmara'],
+   x:'La cantora que llenaba las tabernas del muelle recibe su primer encargo para un banquete de la Corona. Cobra en oro y por adelantado.'},
+  {id:'caida',y:1038,t:'La caída de Mikah',k:'magia',at:['plumas'],
+   x:'Un ángel de los Cielos reclama llorando algo que no le correspondía. Lo expulsan con las alas chamuscadas y le imponen una condena a su medida: purificar las siete tierras malditas. Cada una le devolverá una pluma blanca.'},
+  {id:'yukicastillo',y:1039,t:'Un lobo irrumpe en Silverfang',k:'suceso',at:['silverfang','vaelmoor'],
+   x:'Un hombre lobo de melena rubia y ojos dorados entra en los terrenos del castillo y siembra el caos. La reina lo llama intruso y ordena cazarlo. Alaric, testigo, no se lo traga y empieza a investigar en silencio.'},
+  {id:'banda',y:1039,t:'Rud y Kurt llenan Skaldborg de ruido',k:'suceso',at:['skaldborg','skaldheim'],
+   x:'Un ogro tamborilero y un silfo con un laúd de cuerda negra se hacen famosos en toda Skaldheim. El Consejo de Cantores les concede el Derecho al Ruido, aunque sea fuera de fiesta.'},
+  {id:'brasa',y:1040,t:'Eclosiona Brasa',k:'magia',at:['umbria'],
+   x:'La última cría de dragón de sombra rompe el cascarón en las cuevas de Umbría. Todavía no controla su fuego, y la Cofradía ha empezado a reparar tejados.'},
+  {id:'splashjack',y:1040,t:'Jack recoge a un muchacho entre las canales',k:'suceso',at:['halternak','puertocobre'],
+   x:'Un chico medio quemado se arrastra hasta una carnicería de Puerto Cobre. El carnicero Jack no hace preguntas: le limpia la sangre y le da de comer.'},
+  {id:'incendio',y:1041,t:'Incendio en Halternak',k:'suceso',at:['halternak','brezal'],
+   x:'Un fallo en una lámpara de aceite prende los laboratorios. En la confusión escapa una espía de la Corona de Valdoria a la que habían transformado. Los alquimistas dan por perdida la mitad del complejo.'},
+  {id:'pluma1',y:1041,t:'La primera pluma blanca',k:'magia',at:['espinas','brezal'],
+   x:'Mikah llora durante tres días sobre el Valle de las Espinas y la maldición se retira como una marea. Brezal le lleva pan y flores. Le quedan seis tierras por limpiar.'},
+  {id:'ruta',y:1042,t:'Disputa de la Ruta del Polvo',k:'guerra',ongoing:true,at:['arakesh','campo','umbria','valdoria'],
+   x:'Arakesh limita la venta de polvo de luna y Valdoria amenaza con cerrar la feria de San Valerio. Nadie ha declarado la guerra todavía. La Gaceta recomienda a los mercaderes viajar con prisa y sin cerveza.'},
+  {id:'kokoa',y:1042,t:'Kokoa abre puesto en San Valerio',k:'magia',at:['campo'],
+   x:'Una hechicera de pelo rosa chicle monta un tenderete de abalorios entre los mercaderes de grano. La feria entera brilla, tintinea y huele a azúcar quemado.'}
+];
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A=window.A||{};
+
+A.CHARS=[
+  {id:'nina',name:'Nina',epi:'la Voz de Seda',race:'Sirena',cr:'sirena',fac:'valdoria',home:'aurelia',poder:'Canto Encantador',
+   txt:'Cantora de cortes y sirena con piernas prestadas. Famosa por su belleza y su vanidad, cobra en oro y presume de joyas que no siempre paga. Su pasado en las tabernas del muelle se cuenta siempre a medias.',
+   head:'La Voz de Seda deja sin palabras al banquete de la Corona'},
+  {id:'mikah',name:'Mikah',epi:'el Ángel Caído',race:'Ángel caído',cr:'angel',fac:'libre',home:'plumas',poder:'Lágrimas de Ceniza',
+   txt:'Ángel expulsado de los Cielos por un capricho. Su condena es purificar las siete tierras malditas, y cada una le devuelve una pluma blanca. Sus lágrimas solo limpian de verdad cuando llora por los demás.',
+   head:'Llueve ceniza blanca sobre el Valle de las Espinas: el ángel llora y la tierra respira'},
+  {id:'saul',name:'Saúl',epi:'el Corredor de las Dunas',race:'Efrit mestizo',cr:'efrit',fac:'arakesh',home:'coliseo',poder:'Paso de Espejismo',
+   txt:'Campeón de la Esfera de Arena, adorado por el público y muy consciente de ello. Corre dejando imágenes de sí mismo gracias al polvo de luna, que cada vez le cuesta más caro.',
+   head:'El Corredor de las Dunas gana la Copa de Arena, o quizá fue su espejismo'},
+  {id:'lucas',name:'Lucas',epi:'el Hijo del Matraz',race:'Homúnculo',cr:'homunculo',fac:'cristal',home:'cristal',poder:'Sangre Alquímica',
+   txt:'Creado por un hechicero en un laboratorio. Pequeño, caprichoso y llorón, quiere que lo traten como a un niño normal, y sus rabietas hacen vibrar los frascos de la Torre.',
+   head:'Vibran los frascos de la Torre de Cristal: el Hijo del Matraz exige postre'},
+  {id:'erika',name:'Erika',epi:'la Costurera de Luz',race:'Mediana',cr:'mediano',fac:'valdoria',home:'brezal',poder:'Sin poder mágico',
+   txt:'La persona más querida de su aldea. Siempre hay sopa en su cocina y una silla para quien llega con el alma rota. No tiene magia, y le basta con escuchar.',
+   head:'Brezal despide el invierno con sopa para todos, cortesía de la Costurera de Luz'},
+  {id:'abril',name:'Abril',epi:'la Pícara del Mercado',race:'Goblin de ciudad',cr:'goblin',fac:'cobre',home:'puertocobre',poder:'Sin poder mágico: lengua e ingenio',
+   txt:'Doce años y lengua de espada. Reina de los callejones, presume de contactos y conoce cada atajo. Los mercaderes la maldicen y le guardan pan a escondidas.',
+   head:'Pillada otra vez, pero sin pruebas: la Pícara del Mercado se declara inocente'},
+  {id:'zeyn',name:'Zeyn',epi:'la Dama de Hierro',race:'Elfa de sombra',cr:'elfasombra',fac:'cofradia',home:'umbria',poder:'Voz de Sombra y tres dragones de sombra',
+   txt:'Jefa de la Cofradía del Cuervo Negro, el mayor gremio de contrabandistas y mercenarios del continente. Casi nadie la ha visto sonreír, salvo junto a Brasa, la cría de dragón.',
+   head:'Una tormenta sin lluvia sobrevuela el camino de los mercaderes'},
+  {id:'celeste',name:'Celeste',epi:'la Flor del Castillo',race:'Semidríada',cr:'driada',fac:'valdoria',home:'alvareda',poder:'Canto Verde',
+   txt:'Hija menor de la Casa Alvareda. Tímida, bordadora de pañuelos y cuidadora de rosas, que crecen mejor cuando ella les canta.',
+   head:'Un dragón pequeño aparece dormido en un jardín de rosas'},
+  {id:'onix',name:'Onix',epi:'el Zorro de Tres Cuentos',race:'Vulpino',cr:'vulpino',fac:'libre',home:'hojarasca',poder:'Ilusión de Hojarasca',
+   txt:'Hombre-zorro de pelaje oscuro y punta de cola blanca. Vive de bromas inofensivas, y en tres aldeas existe un cuento sobre él donde siempre acaba ganando.',
+   head:'Los guardias de Puerto Cobre amanecen con las botas atadas'},
+  {id:'alaric',name:'Alaric',epi:'el Vampiro Erudito',race:'Vampiro de linaje élfico',cr:'vampiro',fac:'vaelmoor',home:'silverfang',poder:'Hipnosis ocular, dominio de sombras y drenaje de vitalidad',
+   txt:'Primogénito legítimo de Vaelmoor, con 534 años de edad aproximada. Vive en un castillo entre árboles, rodeado de cuadernos y especímenes. Observa, calcula y calla el secreto de su madre. Tiene catalogadas más de doscientas especies de criaturas no muertas.',
+   head:'El heredero de Vaelmoor publica su catálogo de criaturas no muertas: «Doscientas y contando»'},
+  {id:'yuki',name:'Yuki',epi:'el Lobo del Río',race:'Licántropo mestizo',cr:'licantropo',fac:'vaelmoor',home:'bosqueterno',poder:'Forma de lobo, olfato y fuerza',
+   txt:'Hijo de la reina de Vaelmoor y de un lobo del bosque. Lo entregaron al río y lo crió una aldeana. La ley del Heredero Único lo borró, así que vive de robar y de rabia, buscando respuestas o venganza en el castillo de su hermano.',
+   head:'Un lobo de melena rubia irrumpe en los jardines de Vaelmoor y escapa herido'},
+  {id:'splash',name:'Splash',epi:'el Niño Remendado',race:'Homúnculo',cr:'homunculo',fac:'cobre',home:'puertocobre',poder:'Sin poder mágico: siempre lleva una navaja',
+   txt:'Homúnculo de sangre élfica, nacido en las criptas de Halternak. Escapó con trece años y lo acogió Jack, el carnicero de Puerto Cobre. Gamberro y leal, con medio rostro quemado y un humor que nace de un miedo muy viejo. No soporta el silencio ni que lo agarren sin avisar.',
+   head:'Un muchacho de colmillos torcidos roba un salchichón y pide perdón en voz baja'},
+  {id:'ded',name:'Ded',epi:'la Forjada',race:'Forjada',cr:'forjado',fac:'cobre',home:'puertocobre',poder:'Cuerpo de latón y engranajes',
+   txt:'Forjada de carne y engranajes, de 17 años. Salió viva de Halternak y lleva en las venas la sangre de Splash. Ruidosa, curiosa y algo lenta de ideas desde entonces, quiere conocer el mundo y escuchar las vidas de cuantos encuentra. Le encantan los tambores, los cantos fuertes y los libros de batallas.',
+   head:'Una joven con costillas de latón pide que le cuenten una historia en cada taberna'},
+  {id:'freya',name:'Freya',epi:'la Sombra Rota',race:'Bestia Remendada',cr:'remendada',fac:'valdoria',home:'brezal',poder:'Sin magia: reflejos de espía y sentidos de bestia',
+   txt:'Antigua espía de la Corona de Valdoria, de 24 años. Halternak la transformó contra su voluntad en una criatura de colmillos y pelaje. Vive escondida en un molino viejo cerca de Brezal, evita los espejos y cuenta los pasos hasta cada puerta.',
+   head:'El molino viejo de Brezal tiene una luz encendida toda la noche'},
+  {id:'rud',name:'Rud',epi:'el Tambor de Moho',race:'Micelio (ogro)',cr:'micelio',fac:'skaldheim',home:'skaldborg',poder:'Fuerza descomunal y brotes de esporas',
+   txt:'Ogro micelio de Isla Esporada, tamborilero en Skaldheim. Enorme y fortísimo, con setas en los hombros. Las esporas rojas lo arrastraron a mal camino, y Kurt lo cuida y lo reprende.',
+   head:'Dos juglares llenan de ruido el Salón de Skaldborg hasta el amanecer'},
+  {id:'kurt',name:'Kurt',epi:'la Cuerda Negra',race:'Silfo de ceniza',cr:'silfo',fac:'skaldheim',home:'skaldborg',poder:'Viento de ceniza: sus acordes levantan hollín y nubes',
+   txt:'Flaco como un palillo, con mechones rojos entre el negro. Toca un laúd de cuerda negra y es el mejor amigo de Rud. En este mundo la pelea no acabó mal, pero el miedo a perderlo sigue en cada ensayo.',
+   head:'El laúd de Kurt hace llorar al Consejo de Cantores'},
+  {id:'atsuo',name:'Atsuo',epi:'el León de Oro',race:'Humano',cr:'humano',fac:'aurea',home:'villaaurea',poder:'Sin magia: encanto, ropa y la mejor sonrisa de Auréa',
+   txt:'Dandi de melena rubia y rizada. Elegante, refinado, presumido y muy sensual: se acuesta con hombres y mujeres por diversión, sin culpa ni engaño. La ley de Auréa se lo permite mientras no haya mentira.',
+   head:'El dandi de la Costa Dorada estrena capa de plumas: «Mi espejo la aprobó»'},
+  {id:'yeremy',name:'Yeremy',epi:'el Cronista de Amatista',race:'Cristalino',cr:'cristalino',fac:'cristal',home:'cristal',poder:'Brillo de geoda: guarda recuerdos en sus cristales',
+   txt:'Piel de geoda, ojos violetas y modales impecables. Corresponsal viajero de The Fang Gazette, siempre con tintero, pluma y periódicos viejos. Educado y bien portado hasta cuando Lexie lo pone a prueba.',
+   head:'Corresponsal de la Gaceta pide perdón a un pozo por haberle hecho eco'},
+  {id:'lexie',name:'Lexie',epi:'el Hada de Mil Caras',race:'Hada mascarada',cr:'hada',fac:'mascarada',home:'espejo',poder:'Cara Prestada: cambia de rostro y de voz',
+   txt:'Pelo de colores imposibles y ojos pintados por toda la cara. Acompaña a Yeremy porque le divierte verlo escandalizarse. Manipula, miente con soltura y se burla de todo el mundo.',
+   head:'La Reina de las Mil Caras niega conocer a Lexie, y Lexie lo celebra'},
+  {id:'kokoa',name:'Kokoa',epi:'la Hechicera de Retales',race:'Fátua',cr:'fatua',fac:'libre',home:'campo',poder:'Hechizos de Abalorio: cada cuenta guarda un conjuro',
+   txt:'Hechicera de pelo rosa chicle que anda por la feria de San Valerio con la capa cosida de abalorios, lazos y campanillas. Hiperactiva, parlanchina y siempre sonriendo. Cada cuenta guarda un hechizo pequeño que se gasta de golpe.',
+   head:'Una lluvia de purpurina cae sobre la feria: «Fue sin querer», dice Kokoa'}
+];
+
+A.RELK={afecto:['Afecto o alianza','--moss'],enemistad:['Enemistad','--garnet'],rivalidad:['Rivalidad','--ocre'],trato:['Trato o deuda','--shadow']};
+
+A.EDGES=[
+  ['onix','abril','rivalidad','Dos pícaros en el mismo mercado: o se asocian y los guardias no tienen un día tranquilo, o compiten por ver quién engaña mejor. Por ahora compiten.'],
+  ['onix','zeyn','rivalidad','Onix ronda Fortaleza Umbría buscando atreverse a gastarle una broma a un dragón. Brasa ya lo ha perseguido dos veces, y a Zeyn le divierte más de lo que admite.'],
+  ['onix','mikah','rivalidad','Sus bromas favoritas, porque llora a lo grande. Tras la tercera, Mikah empieza a cogerle cariño y Onix empieza a acompañarlo.'],
+  ['onix','lucas','rivalidad','Víctima habitual: las rabietas de Lucas hacen vibrar los frascos y a Onix le encanta oírlo.'],
+  ['onix','saul','enemistad','Le cambió el polvo de luna por harina. Saúl ha jurado vengarse y aún no ha descubierto cómo se atrapa a un zorro.'],
+  ['onix','celeste','afecto','Le deja flores encantadas en el alféizar. Con Celeste, Onix es amable sin querer nada a cambio.'],
+  ['onix','kokoa','afecto','Dos bromistas en el mismo camino. Ella le tiñó la cola de rosa con una cuenta y él todavía no sabe si perdonárselo.'],
+  ['onix','yuki','rivalidad','Dos ladrones del bosque que se cruzan en las fronteras de Vaelmoor. Onix le roba el pan y Yuki finge no darse cuenta.'],
+  ['mikah','erika','afecto','Erika es la primera en darle de comer sin preguntar nada.'],
+  ['mikah','celeste','afecto','Él limpia la tierra y ella hace renacer el bosque con su Canto Verde. Juntos devuelven vida a lo que la maldición dejó seco.'],
+  ['mikah','lucas','rivalidad','Dos llorones caprichosos en el mismo bosque: se entienden demasiado bien y se disputan quién sufre más.'],
+  ['mikah','kokoa','trato','Kokoa le vende cuentas de pluma para llevarse a casa. Mikah paga con ceniza blanca y ella dice que vale más que el oro.'],
+  ['zeyn','abril','trato','Zeyn le ofreció ser mensajera de la Cofradía, con acceso a los dragones. Abril todavía no ha dicho que sí.'],
+  ['zeyn','saul','trato','Su Cofradía mueve el polvo de luna que Saúl necesita. Él le debe cada vez más y ella no olvida ninguna deuda.'],
+  ['zeyn','nina','enemistad','Voz contra voz: Nina hechiza con la suya y Zeyn impide mentir con la suya. Se evitan en los banquetes, porque ninguna soporta no tener la última palabra.'],
+  ['zeyn','mikah','trato','Los dragones de sombra maldicen la tierra que sobrevuelan. Si las tierras malditas caen en su ruta, Zeyn y el ángel tendrán que pactar.'],
+  ['zeyn','lucas','enemistad','La Cofradía pagaría mucho por un chico que transforma metales y venenos. Los Alquimistas Grises lo saben y lo vigilan por eso.'],
+  ['zeyn','celeste','afecto','Brasa visita cada semana el jardín de Celeste y las rosas la rodean sin hacerle daño. Zeyn lo sabe y mira hacia otro lado.'],
+  ['zeyn','yuki','trato','Zeyn le ofreció trabajo de rastreador. Yuki dijo que lo pensaría y cada semana lo piensa un poco más.'],
+  ['zeyn','rud','trato','La Cofradía mueve las esporas rojas por los caminos de Skaldheim. Zeyn no las consume y Rud no pregunta de dónde vienen.'],
+  ['zeyn','freya','rivalidad','Freya fue espía de la Corona y la Cofradía contrabandea bajo la nariz de la Corona. Se conocen de oídas y se miran con respeto.'],
+  ['nina','erika','afecto','Erika le dio un cuenco de sopa cuando Nina llegó a Valdoria sin nada. Nina no lo cuenta en las cortes, pero no lo ha olvidado.'],
+  ['nina','celeste','afecto','Nina canta en Casa Alvareda y Celeste escucha desde la escalera. Es la única oyente que no se deja hechizar, porque a su canto le gusta contestar.'],
+  ['nina','saul','rivalidad','Vanidad contra vanidad: los dos se disputan el espejo, el aplauso y a los pintores de la corte.'],
+  ['nina','atsuo','rivalidad','Se conocen de las fiestas de Aurelia y Auréa. Compiten por quién entra mejor vestido, y a menudo salen juntos.'],
+  ['celeste','erika','afecto','Vecinas de reino: Erika le lleva sopa a la torre este y Celeste le borda pañuelos.'],
+  ['freya','erika','afecto','Erika le deja sopa en el umbral del molino y nunca llama a la puerta. Freya la recoge cuando no hay nadie, y poco a poco deja la puerta abierta.'],
+  ['freya','splash','afecto','Los dos salieron de Halternak. Casi no hablan, pero cada uno sabe cuándo el otro necesita silencio, o ruido.'],
+  ['splash','ded','afecto','Se burla de ella todo el tiempo, y es su forma torpe de seguir cuidándola. Ded no siempre lo capta, y a veces sí.'],
+  ['splash','abril','rivalidad','Dos pícaros del mismo puerto. Abril lo trata como a un hermano pequeño y Splash finge que le molesta.'],
+  ['splash','onix','rivalidad','Onix le ata las botas y Splash le promete una navaja en la cola. Ninguno hace daño a nadie.'],
+  ['ded','rud','afecto','Ded siente que el ruido de Rud es el de casa. Se sienta a escuchar sus tambores hasta el alba.'],
+  ['ded','kurt','afecto','Kurt le enseña acordes y Ded le pide historias. Se hacen buenos amigos en tres tabernas.'],
+  ['rud','kurt','afecto','Kurt lo cuida, lo regaña y le esconde las esporas rojas. Rud fingirá enfadarse y le dará las gracias en voz baja.'],
+  ['alaric','yuki','enemistad','Hermanos de sangre y enemigos por ley. Alaric lo estudia con frialdad y eso irrita a Yuki más que cualquier insulto.'],
+  ['alaric','lucas','trato','Alaric ha pedido permiso a los Alquimistas Grises para estudiar al Hijo del Matraz. Todavía esperan respuesta.'],
+  ['alaric','ded','trato','Una forjada es un espécimen que no figura en su catálogo. Cada vez que la ve, entrecierra los ojos un poco más.'],
+  ['alaric','yeremy','afecto','Dos eruditos que se tratan con exquisita cortesía. Yeremy le lleva periódicos viejos y Alaric le presta cuadernos.'],
+  ['alaric','lexie','rivalidad','Lexie se ríe de su frialdad y Alaric la clasifica como una criatura sin catalogar. Ninguno se deja descifrar por el otro.'],
+  ['atsuo','saul','rivalidad','Dos presumidos que se admiran en secreto y compiten en público. Más de una vez han terminado la noche en el mismo balcón.'],
+  ['atsuo','lexie','rivalidad','Lexie le cambió la cara a una de sus invitadas y Atsuo no ha vuelto a fiarse de ningún espejo.'],
+  ['yeremy','lexie','rivalidad','Ella lo tienta para ver cuánto aguanta su educación. Él no ha perdido los modales ni una sola vez, y eso la desespera.'],
+  ['kokoa','abril','afecto','Abril le roba caramelos y Kokoa finge no verlo. Los vende por la feria y se reparten lo ganado.'],
+  ['kokoa','lucas','afecto','Le regala cuentas con hechizos de risa. Lucas deja de llorar durante diez minutos cada vez.'],
+  ['kokoa','celeste','afecto','Le trae semillas con hechizos dentro. Celeste las planta con cuidado y salen flores que cantan bajito.'],
+  ['kokoa','lexie','rivalidad','Una lo muestra todo y la otra esconde su rostro. Se detestan con alegría y se encuentran en todas las ferias.']
+];
+
+A.KN=[
+  {id:'valdoria',name:'Valdoria',sub:'La Corona del oeste',fac:'valdoria',init:'V'},
+  {id:'vaelmoor',name:'Vaelmoor',sub:'Noches largas',fac:'vaelmoor',init:'Va'},
+  {id:'skaldheim',name:'Skaldheim',sub:'Escaldos',fac:'skaldheim',init:'S'},
+  {id:'cristal',name:'Torre de Cristal',sub:'Alquimistas Grises',fac:'cristal',init:'T'},
+  {id:'halternak',name:'Halternak',sub:'Facción rebelde',fac:'halternak',init:'H'},
+  {id:'cofradia',name:'Cuervo Negro',sub:'Contrabandistas',fac:'cofradia',init:'Cu'},
+  {id:'arakesh',name:'Arakesh',sub:'El Sultanato',fac:'arakesh',init:'A'},
+  {id:'aurea',name:'Auréa',sub:'Costa Dorada',fac:'aurea',init:'Au'},
+  {id:'mascarada',name:'Mascarada',sub:'Hadas',fac:'mascarada',init:'M'},
+  {id:'cobre',name:'Puerto Cobre',sub:'Ciudad libre',fac:'cobre',init:'P'},
+  {id:'esporada',name:'Isla Esporada',sub:'Micelios',fac:'esporada',init:'E'},
+  {id:'selmara',name:'Selmara',sub:'Sirenas',fac:'selmara',init:'Se'},
+  {id:'cielos',name:'Los Cielos',sub:'Clérigos y ángeles',fac:'cielos',init:'Ci'}
+];
+A.KEDGES=[
+  ['valdoria','arakesh','enemistad','Dos guerras por las rutas (412 y 955) y una tercera en el aire: la Disputa de la Ruta del Polvo. Solo estuvieron del mismo lado en Karn-Dur.'],
+  ['valdoria','cobre','rivalidad','Puerto Cobre se independizó en el año 124 y desde entonces cobra a la Corona los peajes que antes pagaba.'],
+  ['valdoria','cristal','trato','El Pacto del Cristal: neutralidad a cambio de que nadie cruce su puerta.'],
+  ['valdoria','cofradia','trato','Los reyes fingen no conocer a la Cofradía porque le deben favores. Todos los reyes.'],
+  ['valdoria','cielos','afecto','Los clérigos bendicen la Corona y la Corona les cede las tierras de los templos.'],
+  ['valdoria','selmara','rivalidad','La Guerra de las Mareas dejó la Veda del Puerto. Aurelia sigue pagando licencias de canto con muy mal humor.'],
+  ['valdoria','halternak','enemistad','Una espía de la Corona acabó transformada en Halternak. El rey no lo ha olvidado y la reina no lo ha dicho en voz alta.'],
+  ['vaelmoor','skaldheim','enemistad','El Diezmo de Sangre dividió el norte en el año 703. Hoy la frontera es un río helado donde nadie lava la ropa.'],
+  ['vaelmoor','cielos','rivalidad','Los clérigos llaman «abominación» a media corte vampírica, y la corte les responde con cortesía helada.'],
+  ['skaldheim','esporada','trato','Los micelios envían tamborileros a los fiordos, y Skaldheim les paga con pescado ahumado y canciones.'],
+  ['skaldheim','cofradia','trato','El Cuervo Negro mueve esporas y cerveza de invierno por pasos que ningún escaldo quiere conocer.'],
+  ['cristal','halternak','enemistad','Halternak es el hijo rebelde de los Alquimistas Grises. La Torre lo niega ante el Pacto y lo vigila en secreto.'],
+  ['cristal','cielos','enemistad','La Guerra de las Maldiciones terminó sin tratado de paz. Clérigos y alquimistas se miran por encima del hombro.'],
+  ['arakesh','cofradia','trato','El polvo de luna sale de Arakesh y se reparte por los caminos de la Cofradía. Ninguna de las dos lo reconoce en público.'],
+  ['arakesh','cobre','afecto','Socios de mar y de desierto: la sal y la seda cruzan entre ambos sin pasar por manos valdorianas.'],
+  ['arakesh','aurea','afecto','Las caravanas terminan en las terrazas de Auréa, y Auréa paga cada fiesta con especias de Arakesh.'],
+  ['aurea','mascarada','enemistad','La Guerra de las Máscaras se acabó sin ganadores. Hoy se saludan con sonrisas y se espían con lupas.'],
+  ['aurea','selmara','rivalidad','Selmara cobra a Auréa por cada canción de playa, y Auréa responde con fiestas más ruidosas que ninguna sirena.'],
+  ['mascarada','esporada','trato','Las hadas mascaradas compran esporas raras a los micelios y les venden máscaras que nadie sabe para qué sirven.'],
+  ['cobre','cofradia','trato','Los muelles de Puerto Cobre ven pasar cargamentos que nadie declara.'],
+  ['cobre','halternak','enemistad','Dos niños escaparon de Halternak y acabaron en Puerto Cobre. Los guardias saben que alguien les busca y no dicen quién.']
+];
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A=window.A||{};
+
+/* kind: pueblo | creado | criatura. sk: boceto. notes: anotaciones a mano (| = salto de línea). */
+A.BEST=[
+  {id:'humano',name:'Humanos',kind:'pueblo',alias:'Gente de a pie',realm:'Todos los reinos, sobre todo Valdoria y Auréa',life:'60 a 80 años',temper:'Variable y siempre sorprendente',diet:'De todo, incluidas las modas',stamp:'VERIFICADO',
+   desc:'El pueblo más numeroso del continente y el que menos magia tiene. Compensa con ropa, oficios y una enorme capacidad para organizar fiestas. En Auréa se les permite un derecho de capricho muy generoso.',
+   traits:['Sin dones innatos, pero con muchos oficios','Aprenden cualquier idioma si hay vino de por medio','Los más extendidos en gremios y ferias'],weak:'Todas las que se puedan imaginar.',
+   sk:{hair:'curls',ears:'round',fx:[]},notes:[{t:'Sin magia,|pero con|estilo.',a:'hair',s:'l'},{t:'Cuidado con el|espejo: manda.',a:'eye',s:'r'}]},
+  {id:'vampiro',name:'Vampiros de Vaelmoor',kind:'pueblo',alias:'Los Nacidos de Noche',realm:'Vaelmoor',life:'Más de quinientos años',temper:'Frío, cortés y calculador',diet:'Sangre bajo contrato; vino aderezado',stamp:'VERIFICADO',
+   desc:'Nobleza de piel pálida y ojos rojos que gobierna los bosques helados. Los linajes antiguos tienen sangre élfica y orejas puntiagudas. Beber sin contrato es delito, y mentir con elegancia, un arte.',
+   traits:['Hipnosis ocular y dominio de las sombras','Regeneración acelerada, sentidos afilados','Duermen poco y trabajan de noche'],weak:'El sol, la plata y ser descifrados.',
+   sk:{hair:'long',ears:'pointed',fx:['fangs','glasses'],eyes:'slit'},notes:[{t:'Ojos rojos:|hipnosis.',a:'eye',s:'r'},{t:'Colmillos|de cortesía.',a:'mouth',s:'l'},{t:'Gafas: curioso,|no ciego.',a:'cheek',s:'l'}]},
+  {id:'licantropo',name:'Licántropos',kind:'pueblo',alias:'Hombres lobo del límite',realm:'Bosques fronterizos de Vaelmoor',life:'150 años o más',temper:'Impulsivo, leal y rencoroso',diet:'Carne cruda, pan robado',stamp:'VERIFICADO',
+   desc:'Pueblo de los bosques que flanquean Vaelmoor. Cambian de forma a voluntad y no necesitan la luna. Los mestizos con sangre noble son muy raros, y por ley, inexistentes.',
+   traits:['Forma de lobo y olfato extremo','Fuerza superior a la humana','Instinto de manada incluso estando solos'],weak:'Las cadenas de plata y las historias sin contar.',
+   sk:{hair:'shaggy',ears:'wolf',fx:['fangs','mane'],eyes:'slit'},notes:[{t:'Ojos dorados.',a:'eye',s:'r'},{t:'Oído fino:|oye mentiras.',a:'ear',s:'l'}]},
+  {id:'angel',name:'Ángeles y caídos',kind:'pueblo',alias:'Los de las Alturas',realm:'Los Cielos; los caídos, sin reino',life:'Eterna, salvo expulsión',temper:'Sensible, caprichoso y orgulloso',diet:'Luz; los caídos, pan de aldea',stamp:'SIN CONFIRMAR',
+   desc:'Seres alados de los Cielos. Un caído conserva el poder pero pierde el brillo: sus plumas se chamuscan, y a cambio sus lágrimas se vuelven ceniza que limpia maldiciones.',
+   traits:['Alas que se renuevan al cumplir condena','Lágrimas de ceniza que apagan fuegos','Los clérigos los temen y los niños les llevan flores'],weak:'Llorar por sí mismos: no limpia nada.',
+   sk:{hair:'short',ears:'round',fx:['wings','halo'],eyes:'big'},notes:[{t:'Halo roto.',a:'top',s:'r'},{t:'Plumas|chamuscadas.',a:'shL',s:'l'}]},
+  {id:'sirena',name:'Sirenas de Selmara',kind:'pueblo',alias:'Cantoras de arrecife',realm:'Selmara',life:'200 años',temper:'Vanidoso y negociador',diet:'Pescado crudo y alabanzas',stamp:'VERIFICADO',
+   desc:'Pueblo marino con una voz que hechiza. En tierra firme usan piernas prestadas por una marea de luna. Pagan sus deudas cantando y no pueden cantar para otro mientras deban.',
+   traits:['Canto encantador: vuelve dócil, generoso o distraído','Aletas en las orejas, escamas en las muñecas','Necesitan público para cantar con gusto'],weak:'Tapones de cera y mucho aburrimiento.',
+   sk:{hair:'long',ears:'fin',fx:['scales','pearls'],eyes:'big'},notes:[{t:'Aletas|en vez de|orejas.',a:'ear',s:'l'},{t:'Perlas de|deuda pagada.',a:'chest',s:'r'}]},
+  {id:'efrit',name:'Efrit mestizos',kind:'pueblo',alias:'Genios de las dunas',realm:'Arakesh',life:'120 años',temper:'Presumido y egoísta',diet:'Dátiles, vino y polvo de luna',stamp:'VERIFICADO',
+   desc:'Descendientes de genios del desierto y gente de caravana. Corren sobre la arena como si flotaran, y su piel brilla un poco al atardecer. El polvo de luna les da fuerza y después la cobra con intereses.',
+   traits:['Paso de espejismo: dejan imágenes atrás','Piel cálida con destellos de arena','Muy buenos en deportes de equipo'],weak:'El agua salada y el vicio.',
+   sk:{hair:'short',ears:'pointed',fx:['turban','sand'],eyes:'big'},notes:[{t:'Mira atrás:|son dos.',a:'shR',s:'r'},{t:'Turbante de|campeón.',a:'top',s:'l'}]},
+  {id:'mediano',name:'Medianos',kind:'pueblo',alias:'Gente de cocina',realm:'Aldeas de Valdoria',life:'100 años',temper:'Amable y extrovertido',diet:'Sopa, pan y una segunda sopa',stamp:'VERIFICADO',
+   desc:'Gente pequeña de pies peludos y buen corazón. Sin dones mágicos, tienen otro: saben escuchar. Sus casas siempre tienen una silla libre y un cuenco caliente.',
+   traits:['Poco más de cuatro palmos','Memoria fabulosa para las recetas','Quien come en su mesa no lo olvida'],weak:'Las despedidas.',
+   sk:{hair:'curls',ears:'round',fx:['cap'],eyes:'big'},notes:[{t:'Sonrisa|permanente.',a:'mouth',s:'r'},{t:'Gorro de|cocinera.',a:'top',s:'l'}]},
+  {id:'goblin',name:'Goblins de ciudad',kind:'pueblo',alias:'Gente de callejón',realm:'Puerto Cobre y ciudades libres',life:'50 años',temper:'Descarado y astuto',diet:'Lo que haya en el puesto de al lado',stamp:'SIN CONFIRMAR',
+   desc:'Gente pequeña de orejas grandes y verdosas, criada entre muelles y mercados. Conocen todos los atajos y la mitad de las deudas. Los guardias los llaman «pillos» y ellos lo toman como un título.',
+   traits:['Orejas enormes que oyen a un guardia a tres calles','Rápidos de manos y de lengua','Se organizan sin jefe'],weak:'Los gatos y los sermones.',
+   sk:{hair:'shaggy',ears:'goblin',fx:['tusks'],eyes:'big'},notes:[{t:'Oye a la|guardia desde|tres calles.',a:'ear',s:'l'},{t:'Colmillo|de oro:|botín.',a:'mouth',s:'r'}]},
+  {id:'elfasombra',name:'Elfos de sombra',kind:'pueblo',alias:'Los Callados',realm:'Cofradía del Cuervo Negro',life:'400 años',temper:'Serio, frío y leal',diet:'Pan duro, vino seco y venganza',stamp:'VERIFICADO',
+   desc:'Elfos de piel gris y orejas largas, expertos en moverse sin ser vistos. Su voz baja obliga a decir la verdad. Cuando uno de ellos sonríe, se oye en toda la sala.',
+   traits:['Voz de sombra: nadie miente mirándolos a los ojos','Saltan de sombra en sombra','Los criadores de dragones de sombra'],weak:'El mediodía y las promesas rotas.',
+   sk:{hair:'long',ears:'long',fx:['shadow'],eyes:'slit'},notes:[{t:'Orejas de|diez dedos.',a:'ear',s:'l'},{t:'Habla bajo,|todo el|mundo calla.',a:'mouth',s:'r'}]},
+  {id:'driada',name:'Semidríadas',kind:'pueblo',alias:'Hijas del jardín',realm:'Valdoria y claros de bosque',life:'300 años',temper:'Tímido y tierno',diet:'Luz, rocío y fruta',stamp:'SIN CONFIRMAR',
+   desc:'Mestizas de dríada y gente de castillo. Las plantas les responden cuando cantan bajito, pero solo si se sienten a salvo. Con miedo, las flores se marchitan.',
+   traits:['Canto Verde: hace crecer, florecer o enredarse','Hojitas en las sienes en primavera','Casi siempre prefieren un jardín a una sala'],weak:'El ruido y las tijeras de podar.',
+   sk:{hair:'long',ears:'leaf',fx:['sprout'],eyes:'big'},notes:[{t:'Brotes en|primavera.',a:'top',s:'r'},{t:'Se asusta:|todo se seca.',a:'chest',s:'l'}]},
+  {id:'vulpino',name:'Vulpinos',kind:'pueblo',alias:'Gente zorro',realm:'Bosque de Hojarasca y caminos',life:'120 años',temper:'Astuto y juguetón',diet:'Frutos, gallinas imaginarias y chismes',stamp:'VERIFICADO',
+   desc:'Hombres y mujeres zorro de pelaje oscuro y cola con punta clara. Crean ilusiones breves con una hoja seca, que se esfuman al primer golpe. Viven de bromas, y las mejores no hacen daño a nadie.',
+   traits:['Ilusión de Hojarasca: un barril que no existe','Cola expresiva que delata su humor','Les encantan las apuestas con trampa'],weak:'Quedarse sin ganas de reír.',
+   sk:{hair:'shaggy',ears:'fox',fx:['tail','whisk'],eyes:'slit'},notes:[{t:'Punta blanca.',a:'shR',s:'r'},{t:'Sonrisa de|«yo no fui».',a:'mouth',s:'l'}]},
+  {id:'silfo',name:'Silfos de ceniza',kind:'pueblo',alias:'Hijos del hollín',realm:'Skaldheim y chimeneas',life:'250 años',temper:'Ágil, leal y algo asustadizo',diet:'Humo de pino, té negro y arenques',stamp:'VERIFICADO',
+   desc:'Gente delgada y ligera, tan flaca que parece de aire. Su cuerpo huele a leña y se mueve con las corrientes. Los mejores tocan instrumentos de cuerda: el viento los acompaña.',
+   traits:['Viento de ceniza: sus acordes levantan hollín','Se mueven con la brisa','Cuidan de quien se deja querer'],weak:'La lluvia fuerte.',
+   sk:{hair:'mullet',ears:'pointed',fx:['smoke'],eyes:'slit'},notes:[{t:'Mechones|rojos.',a:'hair',s:'l'},{t:'Se deshace|con la lluvia.',a:'shR',s:'r'}]},
+  {id:'micelio',name:'Micelios',kind:'pueblo',alias:'Ogros de moho',realm:'Isla Esporada',life:'Mientras la red lo permita',temper:'Lento de enfado y enorme de corazón',diet:'Humedad, tierra y todo lo caído',stamp:'VERIFICADO',
+   desc:'Ogros nacidos de una red de hongos. Les crecen setas en los hombros y en la cabeza, y comparten recuerdos por las esporas. Son fortísimos y sensibles: las esporas rojas los arrastran a la ruina.',
+   traits:['Fuerza descomunal','Setas que cambian con el ánimo','Un solo miembro de la red siente a los demás'],weak:'El fuego, la sal y las esporas rojas.',
+   sk:{hair:'bald',ears:'round',fx:['shrooms','tusks'],eyes:'big'},notes:[{t:'Setas|de ánimo.',a:'top',s:'l'},{t:'Brazos que|rompen yunques.',a:'shR',s:'r'}]},
+  {id:'cristalino',name:'Cristalinos',kind:'pueblo',alias:'Hijos de la geoda',realm:'Región de Cristal',life:'Mil años o más',temper:'Educado y paciente',diet:'Minerales y té caliente',stamp:'VERIFICADO',
+   desc:'Gente nacida en el corazón de una geoda. Mitad de su rostro es piedra facetada que guarda recuerdos. Hablan con voz suave y no olvidan un solo nombre.',
+   traits:['Brillo de geoda: guardan recuerdos en el cristal','Voz de modales perfectos','Se oxidan con la mala educación'],weak:'Los golpes secos y la grosería.',
+   sk:{hair:'short',ears:'pointed',fx:['crystals'],eyes:'big'},notes:[{t:'Media cara|de amatista.',a:'cheek',s:'r'},{t:'Recuerdos|guardados.',a:'chest',s:'l'}]},
+  {id:'hada',name:'Hadas mascaradas',kind:'pueblo',alias:'Las de Mil Caras',realm:'Archipiélago de la Mascarada',life:'Nadie lo sabe',temper:'Manipulador y burlón',diet:'Néctar, favores y chismes',stamp:'SIN CONFIRMAR',
+   desc:'Hadas que cambian de cara a voluntad y no recuerdan cuál es la suya. Su pelo cambia de color con el humor. Mentir no es delito entre ellas, pero que te descubran dos veces, sí.',
+   traits:['Cara Prestada: rostro y voz a voluntad','Ojos pintados por toda la cara','Favores que nunca caducan'],weak:'Un espejo sincero.',
+   sk:{hair:'curls',ears:'pointed',fx:['mask','sparks'],eyes:'multi'},notes:[{t:'Ojos de más.',a:'cheek',s:'l'},{t:'¿Cuál es|la suya?',a:'top',s:'r'}]},
+  {id:'fatua',name:'Fátuos',kind:'pueblo',alias:'Gente de luz fatua',realm:'Ferias y caminos sin reino',life:'90 años',temper:'Hiperactivo, alegre y despistado',diet:'Azúcar quemado y charlas',stamp:'SIN CONFIRMAR',
+   desc:'Pueblo de luz inestable que brilla en colores de feria. Los hechiceros fátuos cosen abalorios a sus ropas y cada cuenta guarda un hechizo pequeño que se gasta de golpe. No paran quietos.',
+   traits:['Hechizos de Abalorio, uno por cuenta','Brillos y campanillas al moverse','Hablan por tres y escuchan por dos'],weak:'Quedarse sin cuentas.',
+   sk:{hair:'curls',ears:'pointed',fx:['sparks','beads','glasses'],eyes:'big'},notes:[{t:'Cada cuenta|es un hechizo.',a:'chest',s:'l'},{t:'Lazos y|campanillas.',a:'top',s:'r'}]},
+  {id:'homunculo',name:'Homúnculos',kind:'creado',alias:'Hijos del Matraz',realm:'Torre de Cristal y Halternak',life:'Desconocida',temper:'Caprichoso, volátil y herido',diet:'Pociones, dulces y lo que se roba',stamp:'CONFIDENCIAL',
+   desc:'Criaturas fabricadas en laboratorio con restos de lo que los alquimistas mezclan. Heredan el aspecto de sus ingredientes: los hay con orejas élficas, ojos distintos y cicatrices de origen. Quieren ser tratados como niños normales.',
+   traits:['Su cuerpo transforma lo que toca (Sangre Alquímica)','Se vuelven impredecibles con el miedo','Cada uno nace con una marca de fábrica'],weak:'El silencio absoluto y las luces que parpadean.',
+   sk:{hair:'shaggy',ears:'pointed',fx:['stitches'],eyes:'multi'},notes:[{t:'Quemadura|de fábrica.',a:'cheek',s:'r'},{t:'Orejas de|otra sangre.',a:'ear',s:'l'}]},
+  {id:'forjado',name:'Forjados',kind:'creado',alias:'Los de Latón',realm:'Halternak, fugados por todos lados',life:'Larga, si hay mantenimiento',temper:'Curioso, ruidoso y algo ingenuo',diet:'Comida normal y aceite de oliva',stamp:'CONFIDENCIAL',
+   desc:'Gente de carne a la que se injertaron costillas de latón y engranajes. Algunos pierden parte de la memoria o de la agilidad mental. Cuando se emocionan, los engranajes del costado suenan como relojes.',
+   traits:['Fuerza superior y huesos de latón','Engranajes visibles en el costado','Un ojo con aro de cicatriz verdosa'],weak:'El óxido y las bromas pesadas.',
+   sk:{hair:'mullet',ears:'round',fx:['gears','piercings'],eyes:'big'},notes:[{t:'Aro verdoso|alrededor|del ojo.',a:'eye',s:'r'},{t:'Se oyen los|engranajes.',a:'chest',s:'l'}]},
+  {id:'remendada',name:'Bestias Remendadas',kind:'creado',alias:'Los Cosidos',realm:'Halternak y sus huidos',life:'Desconocida',temper:'Asustadizo, retraído y alerta',diet:'Carne cocida y silencio',stamp:'CONFIDENCIAL',
+   desc:'Gente transformada contra su voluntad en una criatura de colmillos y pelaje, sin luna que la gobierne. Algunas heridas no cicatrizan del todo. Muchas se esconden en molinos y casas con una sola puerta.',
+   traits:['Colmillos curvos, pelaje oscuro','Sentidos de bestia, reflejos de espía','Odian espejos, agujas y laboratorios'],weak:'El contacto sin aviso.',
+   sk:{hair:'short',ears:'wolf',fx:['fangs','mane','stitches'],eyes:'slit'},notes:[{t:'Colmillos|mellados.',a:'mouth',s:'l'},{t:'Pelaje a|parches.',a:'cheek',s:'r'}]},
+  {id:'dragonsombra',name:'Dragones de sombra',kind:'criatura',alias:'Tormentas sin lluvia',realm:'Fortaleza Umbría',life:'Dos siglos',temper:'Leal con quien los cría',diet:'Carne cruda, brasas y caricias',stamp:'PELIGROSO',dragon:'sombra',
+   desc:'Dragones pequeños de escamas negras y ojos de brasa, más rápidos y silenciosos que los de las Montañas Negras. Vuelan de noche y se oye un rumor de alas sobre los tejados. En Umbría Zeyn cría tres: Cenizo, Vesper y Brasa.',
+   traits:['Nacen de huevos tibios sin fuego','Fuego que oscurece la tierra bajo su vuelo','Consideran madre a quien los crió'],weak:'Una canción de cuna.',
+   sk:{},notes:[{t:'Ojos de|brasa.',a:'eye',s:'r'},{t:'Cenizo, Vesper|y Brasa.',a:'chest',s:'l'}]},
+  {id:'dragonmonte',name:'Dragón de las Montañas Negras',kind:'criatura',alias:'El Solitario',realm:'Montañas Negras',life:'Mil años',temper:'Terco y territorial',diet:'Rebaños enteros',stamp:'RUMOR',dragon:'monte',
+   desc:'Un dragón de gran tamaño que vive solo entre las ruinas de Karn-Dur. No pertenece a ningún gremio y vuelve a asustar al valle cada vez que alguien le recuerda que está ahí.',
+   traits:['Mucho más grande que los de la Cofradía','Alas rotas en la guerra, ya curadas','Despierta con el ruido de las ferias'],weak:'La vanidad.',
+   sk:{},notes:[{t:'¿Quién lo|despertó?',a:'eye',s:'r'},{t:'Cuernos de|cuatro palmos.',a:'top',s:'l'}]}
+];
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A=window.A||{};
+var INK='#33231a', PAPER='#f2e8cb', HATCH='url(#inkhatch)', NOTE='#25283f';
+
+function f1(n){return Math.round(n*10)/10;}
+function P(d,f,w){return '<path d="'+d+'"'+(f?' fill="'+f+'"':'')+(w?' stroke-width="'+w+'"':'')+'/>';}
+function M(s){return '<g transform="translate(200 0) scale(-1 1)">'+s+'</g>';}
+function C(x,y,r,f){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+(f?' fill="'+f+'"':'')+'/>';}
+function gear(cx,cy,r,n){var d='';for(var i=0;i<n*2;i++){var a=i*Math.PI/n,rr=i%2?r*1.32:r;d+=(i?'L':'M')+f1(cx+Math.cos(a)*rr)+','+f1(cy+Math.sin(a)*rr);}return d+'Z';}
+function star(x,y,r){var q=r*.28;return 'M'+x+','+(y-r)+'L'+f1(x+q)+','+f1(y-q)+'L'+(x+r)+','+y+'L'+f1(x+q)+','+f1(y+q)+'L'+x+','+(y+r)+'L'+f1(x-q)+','+f1(y+q)+'L'+(x-r)+','+y+'L'+f1(x-q)+','+f1(y-q)+'Z';}
+function loop(x,y,r){return 'M'+(x-r)+','+y+'a'+r+','+r+' 0 1,0 '+(2*r)+',0a'+r+','+r+' 0 1,0 '+(-2*r)+',0';}
+
+var EARS={
+  pointed:function(){var a=P('M57,80 L26,58 L58,102',PAPER);return a+M(a);},
+  long:function(){var a=P('M57,78 L4,62 L58,98',PAPER)+P('M50,80 L22,70',null,1);return a+M(a);},
+  wolf:function(){var a=P('M60,54 L56,6 L92,34',PAPER)+P('M64,44 L62,20 L80,36');return a+M(a);},
+  fox:function(){var a=P('M58,56 L44,-4 L92,36',PAPER)+P('M62,44 L52,12 L80,34');return a+M(a);},
+  round:function(){var a=P('M57,80 C42,74 40,100 58,102',PAPER);return a+M(a);},
+  goblin:function(){var a=P('M57,76 L2,40 L8,92 L58,104',PAPER)+P('M44,70 L14,52');return a+M(a);},
+  fin:function(){var a=P('M57,76 L26,52 L36,76 L26,100 L58,106',PAPER)+P('M52,80 L34,76 M52,92 L34,94');return a+M(a);},
+  leaf:function(){var a=P('M57,80 C40,70 34,56 38,44 C50,50 58,62 59,78',PAPER);return a+M(a);}
+};
+var HAIR={
+  short:function(){return P('M54,78 C50,34 78,22 100,22 C124,22 150,34 146,78 C140,56 124,44 100,46 C78,44 60,56 54,78Z',HATCH);},
+  long:function(){return HAIR.short();},
+  shaggy:function(){return P('M52,84 L54,40 L66,52 L72,26 L84,46 L92,20 L102,44 L114,22 L120,46 L132,28 L136,52 L148,40 L148,84 C140,62 124,52 100,52 C76,52 60,62 52,84Z',HATCH);},
+  mullet:function(){var s=P('M52,88 C42,122 46,152 58,172 L68,150 L62,100Z',HATCH);return HAIR.short()+s+M(s);},
+  curls:function(){var d='';for(var i=0;i<9;i++){var a=Math.PI*(1.04+i*.115);d+=loop(f1(100+Math.cos(a)*50),f1(66+Math.sin(a)*46),13);}return P(d,HATCH);},
+  bald:function(){return '';}
+};
+function hairBack(h){
+  if(h!=='long'){return '';}
+  var s=P('M52,60 C30,110 36,180 24,238 C44,246 62,232 66,198 L66,100Z',PAPER);return s+M(s);
+}
+function eyes(t){
+  var r='';
+  if(t==='slit'){r=P('M72,86 Q82,80 92,86 Q82,92 72,86Z')+P('M82,81 V91',null,2.6)+M(P('M72,86 Q82,80 92,86 Q82,92 72,86Z')+P('M82,81 V91',null,2.6));}
+  else{r=P('M71,86 Q82,75 93,86 Q82,96 71,86Z')+C(82,86,3.4,INK)+M(P('M71,86 Q82,75 93,86 Q82,96 71,86Z')+C(82,86,3.4,INK));}
+  if(t==='multi'){r+=P('M95,56 Q100,49 105,56 Q100,63 95,56Z')+C(100,56,2,INK)+C(70,108,2.4,INK)+C(130,108,2.4,INK);}
+  return r;
+}
+var FX={
+  wings:function(){var w=P('M62,196 C22,176 -8,120 2,56 C18,86 30,98 46,106 C36,76 40,48 56,28 C60,66 68,92 82,116 Z',PAPER)+P('M10,80 C24,110 40,150 62,184 M30,64 C40,100 56,130 76,160',null,1);return [w+M(w),''];},
+  halo:function(){return ['',P('M60,20 C68,6 90,0 106,2 M118,3 C128,6 136,12 142,20')+P('M110,0 L112,-6 M122,2 L126,-4',null,1.2)];},
+  fangs:function(){return ['',P('M92,122 L95,134 L98,122',PAPER)+P('M102,122 L105,134 L108,122',PAPER)];},
+  tusks:function(){return ['',P('M86,120 C80,114 80,106 86,100',PAPER)+P('M114,120 C120,114 120,106 114,100',PAPER)];},
+  gears:function(){return ['',P(gear(68,214,15,8),PAPER)+C(68,214,5)+P(gear(100,236,9,7),PAPER)+C(100,236,3)+P('M122,206 C134,218 134,240 126,258 M116,214 C124,226 124,244 118,256',null,1.4)+P('M126,66 C138,78 140,100 130,116')+C(132,86,1.8,INK)+C(134,98,1.8,INK)];},
+  stitches:function(){var t='',i;for(i=0;i<5;i++){var x=70+i*6.4,y=94+i*5.6;t+='M'+f1(x-3)+','+f1(y+3)+' L'+f1(x+3)+','+f1(y-3)+' ';}return ['',P('M66,92 L96,118',null,1.5)+P(t,null,1.2)];},
+  shrooms:function(){return ['',P('M64,36 C62,10 104,8 102,36Z',PAPER)+P('M76,36 L78,46 M90,36 L88,46')+C(78,22,2.4)+C(92,20,2)+P('M138,186 C134,170 164,166 162,186Z',PAPER)+P('M146,186 L147,194 M155,186 L154,194')];},
+  crystals:function(){return ['',P('M100,30 L128,48 L138,82 L126,116 L100,142Z',HATCH)+P('M100,30 L118,78 L100,142 M128,48 L118,78 L138,82 M118,78 L126,116')];},
+  mask:function(){return ['',P('M58,74 C80,66 120,66 142,74 L144,98 C126,104 112,92 100,98 C88,92 74,104 56,98Z',PAPER)+P('M64,80 C76,74 90,76 94,82 M106,82 C110,76 124,74 136,80')+C(100,76,2.2,INK)+C(100,98,0.1)];},
+  tail:function(){var t=P('M164,238 C206,226 224,170 200,126 C192,160 178,176 160,192Z',PAPER)+P('M204,134 C196,150 190,158 186,166 M196,132 L206,140',null,1.2);return [t,''];},
+  whisk:function(){return ['',P('M72,112 L46,106 M72,117 L46,122 M128,112 L154,106 M128,117 L154,122',null,1.2)];},
+  scales:function(){var t='',r,c;for(r=0;r<3;r++){for(c=0;c<5;c++){t+='M'+(52+c*14+(r%2)*7)+','+(176+r*10)+' q5,7 10,0 ';}}return ['',P(t,null,1.2)];},
+  pearls:function(){var t='',i;for(i=0;i<6;i++){var x=62+i*15.2;t+=C(f1(x),f1(184+Math.sin(i/5*Math.PI)*14),4,PAPER);}return ['',t];},
+  shadow:function(){var s=P('M20,262 C8,232 34,218 20,188 C14,172 24,160 16,142 M40,262 C32,240 50,230 40,206',null,1.3);return [s+M(s),''];},
+  sparks:function(){return ['',P(star(34,34,9)+star(168,28,7)+star(24,128,6)+star(176,120,8)+star(150,6,5),PAPER,1.3)];},
+  beads:function(){var t='',i;for(i=0;i<7;i++){var x=58+i*14;t+=C(x,f1(186+Math.sin(i/6*Math.PI)*16),4.2,i%2?PAPER:HATCH);}return ['',t+P('M44,34 C36,40 38,52 50,52 C54,44 52,38 44,34Z M156,34 C164,40 162,52 150,52 C146,44 148,38 156,34Z',PAPER)+C(44,36,2.4,INK)+C(156,36,2.4,INK)+P('M70,28 L74,36 L82,38 L76,44 L78,52 L70,47 L62,52 L64,44 L58,38 L66,36Z',PAPER)];},
+  glasses:function(){return ['',C(82,86,14)+C(118,86,14)+P('M96,84 Q100,80 104,84 M68,84 L58,80 M132,84 L142,80')];},
+  turban:function(){return ['',P('M54,64 C52,14 148,14 146,64 C130,50 70,50 54,64Z',PAPER)+P('M60,40 C86,30 118,30 142,44 M58,52 C86,42 120,42 144,54 M80,24 C70,34 68,44 70,56')+P('M100,38 L106,46 L100,54 L94,46Z',PAPER)];},
+  cap:function(){return ['',P('M60,40 C54,6 146,6 140,40 Z',PAPER)+P('M60,40 H140 M70,30 C90,24 112,24 132,30')+C(100,8,5,PAPER)];},
+  sprout:function(){return ['',P('M100,28 C100,14 96,8 90,2 M100,28 C104,14 112,8 120,6 M100,28 C96,18 84,14 76,16')+P('M90,2 C84,-4 76,0 76,8 C84,10 90,8 90,2Z M120,6 C122,-2 130,-4 136,2 C134,10 126,10 120,6Z',PAPER)];},
+  smoke:function(){var s=P('M34,206 C12,196 16,176 34,182 C44,186 40,202 28,198 M24,170 C12,158 16,140 30,144',null,1.3);return ['',s+M(s)];},
+  piercings:function(){return ['',P(loop(52,92,3)+loop(50,100,3)+loop(148,92,3)+loop(150,100,3)+loop(54,84,2),null,1.3)];},
+  sand:function(){return ['',P('M40,230 q8,-8 16,0 t16,0 M120,236 q8,-8 16,0 t16,0',null,1.3)];},
+  mane:function(){return ['',P('M60,108 L50,120 L60,126 L52,140 L66,138 M140,108 L150,120 L140,126 L148,140 L134,138',null,1.3)];}
+};
+
+function bust(c){
+  var s=c.sk||{},fx=s.fx||[],back='',front='',i,r;
+  for(i=0;i<fx.length;i++){if(FX[fx[i]]){r=FX[fx[i]]();back+=r[0];front+=r[1];}}
+  var out=back+hairBack(s.hair);
+  out+=P('M16,266 C18,208 50,176 100,170 C150,176 182,208 184,266',PAPER);
+  out+=P('M84,126 C84,150 80,160 72,172 M116,126 C116,150 120,160 128,172')+P('M80,172 L100,200 L120,172');
+  out+=(EARS[s.ears]?EARS[s.ears]():'');
+  out+=P('M56,84 C56,40 78,28 100,28 C122,28 144,40 144,84 C144,112 126,138 100,142 C74,138 56,112 56,84Z',PAPER);
+  out+=eyes(s.eyes)+P('M70,74 Q82,68 92,74 M108,74 Q118,68 130,74')+P('M100,90 L96,106 Q100,109 104,106')+P('M88,121 Q100,127 112,121');
+  out+=(HAIR[s.hair]?HAIR[s.hair]():'')+front;
+  return out;
+}
+
+function dragon(v){
+  var big=v==='monte',o='';
+  o+=P('M70,112 C26,64 -4,58 -20,84 C2,84 8,96 14,112 C26,102 38,106 44,120Z',PAPER);
+  o+=P('M30,176 C18,208 20,238 28,266 M58,192 C56,224 58,244 64,266');
+  o+=P('M24,170 C30,128 70,96 120,98 C150,100 172,118 184,142 L198,150 L180,158 L188,168 L160,168 C140,198 90,202 56,190 C40,186 28,180 24,170Z',PAPER);
+  o+=P('M84,104 C70,70 50,60 28,64 C50,72 62,86 70,108',PAPER)+P('M112,98 C110,62 94,42 70,34 C92,52 98,70 100,100',PAPER);
+  if(big){o+=P('M132,98 C140,70 130,48 112,32 C124,52 126,72 124,98',PAPER)+P('M40,170 L30,150 M52,176 L44,154 M64,182 L58,160 M76,186 L72,164',null,1.4)+P('M100,150 L128,162 M104,160 L124,168',null,1.2);}
+  o+=P('M172,150 L166,160 L160,152 M150,162 L146,170 L142,163',PAPER,1.2)+P('M120,150 L112,164 L108,152',PAPER,1.2);
+  o+=P('M118,122 Q130,112 144,124 Q130,136 118,122Z',PAPER)+P('M131,115 V133',null,2.6)+C(190,148,1.8,INK);
+  o+=P('M196,142 C206,134 212,124 206,112 M200,150 C210,148 218,140 216,130',null,1.2);
+  o+=P('M70,180 C60,200 56,230 62,262',HATCH);
+  return o;
+}
+
+function wrap(m){
+  return '<g fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#rough)">'+m+'</g><g transform="translate(1.6 -1.1)" opacity=".38">'+m+'</g></g>';
+}
+function anchor(c,a,s){
+  if(c.dragon){return {eye:[130,128],top:[90,80],chest:[44,230],mouth:[150,170]}[a]||[130,128];}
+  var l=(s==='l');
+  var m={ear:[l?48:152,86],eye:[l?82:118,86],mouth:[l?92:108,123],top:[l?86:114,34],chest:[l?88:112,206],shL:[44,208],shR:[156,208],cheek:[l?70:130,108],hair:[l?62:138,56]};
+  return m[a]||[100,100];
+}
+
+A.sketch=function(c,thumb){
+  var body=wrap(c.dragon?dragon(c.dragon):bust(c));
+  if(thumb){return '<svg viewBox="-24 -12 248 292" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+body+'</svg>';}
+  var notes='',ys=[62,148,232];
+  (c.notes||[]).forEach(function(n,i){
+    var left=n.s==='l',x=left?6:300,y=ys[i%3],lines=n.t.split('|'),t='',k;
+    for(k=0;k<lines.length;k++){t+='<tspan x="'+x+'" dy="'+(k?16:0)+'">'+A.esc(lines[k])+'</tspan>';}
+    var an=anchor(c,n.a,n.s),ax=an[0]+100,ay=an[1]+18,x1=left?100:296,y1=y-5;
+    notes+='<text x="'+x+'" y="'+y+'" font-size="16" fill="'+NOTE+'" style="font-family:var(--f-hand)">'+t+'</text>';
+    notes+='<path d="M'+x1+','+y1+' Q'+f1((x1+ax)/2)+','+f1(Math.min(y1,ay)-16)+' '+ax+','+ay+'" fill="none" stroke="'+NOTE+'" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 0"/>'+'<circle cx="'+ax+'" cy="'+ay+'" r="2.6" fill="'+NOTE+'"/>';
+  });
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="Boceto de '+A.esc(c.name)+'"><g transform="translate(100 18)">'+body+'</g>'+notes+'</svg>';
+};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A, el=A.el, rng=A.rng, smooth=A.smooth, rough=A.rough, blob=A.blob, scatter=A.scatter, $=A.$;
+A.PL={}; A.PLACES.forEach(function(p){A.PL[p.id]=p;});
+var PL=A.PL;
+
+var SYM={
+  city:{d:'M-11,9 V-1 L-6,-6 L-2,-1 L2,-8 L6,-1 L11,-5 V9 Z M-2,9 V3 H2 V9'},
+  village:{d:'M-8,8 V-1 L0,-8 L8,-1 V8 Z M-2,8 V3 H2 V8'},
+  castle:{d:'M-9,9 V-5 H-5 V-8 H-2 V-5 H2 V-8 H5 V-5 H9 V9 Z M-2,9 V3 A2,2 0 0 1 2,3 V9'},
+  fortress:{d:'M-10,9 V-2 H-7 V-6 H-4 V-2 H4 V-6 H7 V-2 H10 V9 Z M-3,9 V2 H3 V9 M0,-6 V-14 L7,-11 L0,-9'},
+  tent:{d:'M-10,9 L0,-8 L10,9 Z M-2,9 L0,3 L2,9 M0,-8 V-13'},
+  dome:{d:'M-9,9 V1 C-9,-8 9,-8 9,1 V9 Z M0,-6 V-13'},
+  crystal:{d:'M0,-13 L8,-4 L0,11 L-8,-4 Z',l:'M-8,-4 H8 M-3,-4 L0,11 M3,-4 L0,11'},
+  dragon:{d:'M-14,6 C-8,0 4,2 10,-2 C14,-5 16,-8 20,-8 L18,-4 L22,-3 L17,0 C12,6 0,10 -14,6 Z M-2,1 L-6,-12 L2,-6 L5,-14 L8,-3 Z',l:'M-14,6 C-20,8 -22,4 -25,8'},
+  burst:{d:'M0,-10 L3,-3 L10,0 L3,3 L0,10 L-3,3 L-10,0 L-3,-3 Z'},
+  hall:{d:'M-12,8 V-2 L0,-9 L12,-2 V8 Z M-3,8 V1 H3 V8',l:'M-12,-2 L-14,-6 M12,-2 L14,-6'},
+  gear:{d:'M0,-10 L3,-10 L4,-7 L7,-8 L9,-6 L7,-3 L10,-1 L10,2 L7,3 L8,6 L6,8 L3,6 L2,10 L-2,10 L-3,6 L-6,8 L-8,6 L-7,3 L-10,2 L-10,-1 L-7,-3 L-9,-6 L-7,-8 L-4,-7 L-3,-10 Z M-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0'},
+  shell:{d:'M-10,7 C-10,-8 10,-8 10,7 Z',l:'M0,-8 V7 M-5,-6 L-3,7 M5,-6 L3,7'},
+  mask:{d:'M-11,-4 C-11,-10 11,-10 11,-4 C11,6 5,10 0,10 C-5,10 -11,6 -11,-4 Z M-7,-2 H-2 V1 H-7 Z M2,-2 H7 V1 H2 Z'},
+  mush:{d:'M-10,0 C-10,-12 10,-12 10,0 Z M-3,0 V9 H3 V0'}
+};
+A.SYM=SYM;
+
+var OLD=[[110,200],[150,120],[260,82],[380,70],[500,95],[610,72],[730,92],[840,130],[910,220],[930,330],[900,430],[930,520],[860,590],[740,612],[640,585],[560,630],[450,615],[360,590],[270,602],[170,562],[100,480],[70,380],[95,290]];
+var NORTH=[[40,-70],[60,-170],[160,-232],[330,-242],[520,-246],[700,-252],[880,-222],[965,-130],[968,-10],[945,70],[880,130],[760,150],[620,150],[500,150],[330,150],[200,160],[110,130],[50,50]];
+var ROUTES=[
+  {c:'r-merc',pts:[[138,342],[215,318],[300,288],[390,300],[478,316],[490,372],[462,430],[428,490],[414,548],[410,568]]},
+  {c:'r-polvo',pts:[[760,432],[690,415],[630,405],[575,398],[525,385],[490,350],[478,316]]},
+  {c:'r-ceniza',pts:[[195,490],[188,420],[200,340],[222,262],[285,250],[350,262],[430,272],[500,290],[545,325],[572,400],[548,462],[525,500]]},
+  {c:'r-vuelo',pts:[[555,150],[620,260],[600,380],[500,470],[430,540],[410,568]]},
+  {c:'r-vuelo',pts:[[555,150],[480,170],[420,215],[378,243]]}
+];
+var RIVER=[[520,165],[490,225],[468,285],[452,335],[428,390],[432,440],[412,500],[407,560],[407,603]];
+var RLABELS=[
+  {t:'VALDORIA',x:250,y:372,s:30},{t:'ARAKESH',x:790,y:520,s:30},{t:'MONTAÑAS NEGRAS',x:480,y:182,s:15},
+  {t:'CRISTAL',x:800,y:272,s:21},{t:'HOJARASCA',x:385,y:530,s:15},{t:'PLUMAS',x:190,y:550,s:15},
+  {t:'VAELMOOR',x:270,y:-190,s:28},{t:'SKALDHEIM',x:740,y:-185,s:26},{t:'AURÉA',x:900,y:668,s:20}
+];
+var TOKENS={nina:[113,322],erika:[322,266],celeste:[353,225],zeyn:[577,128],saul:[783,412],lucas:[768,190],abril:[434,552],onix:[390,455],mikah:[195,490],
+  alaric:[188,-92],yuki:[255,-22],splash:[392,592],ded:[440,592],freya:[272,314],rud:[736,-80],kurt:[702,-78],atsuo:[790,640],yeremy:[856,192],lexie:[1072,420],kokoa:[500,338]};
+
+function landPaths(){
+  var out=[OLD,NORTH,PL.aurea.poly,PL.selmara.poly].map(function(p,i){return smooth(rough(p,6,5+i),true);});
+  PL.mascarada.blobs.concat(PL.esporada.blobs).forEach(function(b){out.push(smooth(blob(b[0],b[1],b[2],b[3],b[4]),true));});
+  return out;
+}
+
+A.buildMap=function(){
+  var svg=$('#map'),defs=el('defs',null,svg),lands=landPaths();
+  Object.keys(SYM).forEach(function(k){
+    var g=el('g',{id:'g-'+k},defs);
+    el('path',{d:SYM[k].d,'fill-rule':'evenodd'},g);
+    if(SYM[k].l){el('path',{d:SYM[k].l,fill:'none'},g);}
+  });
+  var cp=el('clipPath',{id:'landclip'},defs);
+  lands.forEach(function(d){el('path',{d:d},cp);});
+  var pat=el('pattern',{id:'hatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+  el('line',{x1:0,y1:0,x2:0,y2:6,'stroke-width':1.6,style:'stroke:var(--ash)'},pat);
+  var fl=el('filter',{id:'paper',x:'0',y:'0',width:'100%',height:'100%'},defs);
+  el('feTurbulence',{type:'fractalNoise',baseFrequency:'.85',numOctaves:'2',seed:'4',result:'n'},fl);
+  el('feColorMatrix',{type:'matrix',values:'0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 -.18'},fl);
+
+  el('rect',{x:-130,y:-250,width:1260,height:980,style:'fill:var(--sea)'},svg);
+  [[24,.16],[14,.2],[6,.28]].forEach(function(w){
+    lands.forEach(function(d){el('path',{d:d,fill:'none','stroke-width':w[0],'stroke-linejoin':'round',style:'stroke:var(--sea-line);opacity:'+w[1]},svg);});
+  });
+  lands.forEach(function(d){el('path',{d:d,fill:'none','stroke-width':5,'stroke-linejoin':'round',style:'stroke:var(--land-edge)'},svg);});
+  lands.forEach(function(d){el('path',{d:d,style:'fill:var(--land)'},svg);});
+  var clipG=el('g',{'clip-path':'url(#landclip)'},svg);
+  el('rect',{x:-130,y:-250,width:1260,height:980,filter:'url(#paper)',opacity:'.5','pointer-events':'none'},clipG);
+
+  var pins=A.PLACES.filter(function(p){return p.sym;});
+  var avoid=pins.map(function(p){return [p.x,p.y];});
+  var gReg=el('g',{'class':'layer-regiones'},clipG);
+  A.PLACES.forEach(function(p){
+    var col='var('+(p.col||A.FAC[p.fac].c)+')';
+    if(p.poly){
+      var path=el('path',{d:smooth(rough(p.poly,4,p.seed),true),'class':'region','data-place':p.id},gReg);
+      path.style.fill=col;path.style.stroke=col;
+    }
+    if(p.blobs){
+      p.blobs.forEach(function(b){
+        var q=el('path',{d:smooth(blob(b[0],b[1],b[2],b[3],b[4]),true),'class':'region','data-place':p.id},gReg);
+        q.style.fill=col;q.style.stroke=col;
+      });
+    }
+  });
+
+  var gT=el('g',{'class':'terrain'},clipG);
+  function stamp(pts,fn){pts.forEach(function(q){var g=el('g',{transform:'translate('+q[0].toFixed(1)+','+q[1].toFixed(1)+')'},gT);fn(g);});}
+  function st(node,fill,stroke,w){if(fill){node.style.fill=fill;}node.style.stroke=stroke||'var(--ink-soft)';if(w){node.style.strokeWidth=w;}return node;}
+  stamp(scatter(PL.montanas.poly,44,7,19,avoid),function(g){
+    st(el('path',{d:'M-10,6 L0,-9 L10,6 Z','stroke-linejoin':'round'},g),'var(--mtn)',null,.9);
+    el('path',{d:'M0,-9 L10,6 L3,6 L1,-2 Z',style:'fill:var(--mtn-shade);opacity:.7'},g);
+  });
+  stamp(scatter(PL.hojarasca.poly,34,8,17,avoid),function(g){
+    st(el('path',{d:'M0,1 V6','stroke-width':1.4},g));
+    st(el('circle',{cy:-3,r:5.5},g),'var(--ocre)',null,.8).style.fillOpacity=.75;
+  });
+  stamp(scatter(PL.plumas.poly,28,9,17,avoid),function(g){
+    st(el('path',{d:'M0,4 V7','stroke-width':1.4},g));
+    st(el('path',{d:'M0,-9 L6,4 H-6 Z','stroke-linejoin':'round'},g),'var(--moss)',null,.8).style.fillOpacity=.75;
+  });
+  stamp(scatter(PL.arakesh.poly,34,10,27,avoid),function(g){
+    el('path',{d:'M-9,0 Q-4.5,-6 0,0 T9,0',fill:'none','stroke-width':1.4,'stroke-linecap':'round',style:'stroke:var(--ocre)'},g);
+  });
+  stamp(scatter(PL.cristal.poly,15,12,26,avoid),function(g){
+    st(el('path',{d:'M0,-9 L4,0 L0,7 L-4,0 Z','stroke-linejoin':'round'},g),'var(--steel)',null,.8).style.fillOpacity=.55;
+  });
+  stamp(scatter(PL.valdoria.poly,30,13,34,avoid),function(g){
+    el('path',{d:'M-3,0 L-1,-4 M0,0 V-5 M3,0 L1,-4',fill:'none','stroke-width':1.1,'stroke-linecap':'round',style:'stroke:var(--moss);opacity:.85'},g);
+  });
+  function snowpine(g){
+    st(el('path',{d:'M0,5 V8','stroke-width':1.4},g));
+    st(el('path',{d:'M0,-11 L7,5 H-7 Z','stroke-linejoin':'round'},g),'var(--moss)',null,.8).style.fillOpacity=.8;
+    st(el('path',{d:'M0,-11 L3.6,-3 H-3.6 Z'},g),'var(--snow)',null,.6);
+  }
+  function icepeak(g){
+    st(el('path',{d:'M-11,6 L0,-11 L11,6 Z','stroke-linejoin':'round'},g),'var(--snow)','var(--steel)',1);
+    el('path',{d:'M0,-11 L11,6 H4 L2,-3 Z',style:'fill:var(--steel);opacity:.28'},g);
+  }
+  stamp(scatter(PL.bosqueterno.poly,26,14,17,avoid),snowpine);
+  stamp(scatter(PL.vaelmoor.poly,20,15,30,avoid.concat(PL.bosqueterno.poly)),function(g){
+    el('path',{d:'M-7,0 q3.5,-5 7,0 t7,0',fill:'none','stroke-width':1.3,'stroke-linecap':'round',style:'stroke:var(--steel);opacity:.7'},g);
+  });
+  stamp(scatter(PL.skaldheim.poly,22,16,26,avoid),icepeak);
+  stamp(scatter(PL.skaldheim.poly,10,17,34,avoid),snowpine);
+  stamp(scatter(PL.selmara.poly,9,18,24,avoid),function(g){
+    el('path',{d:'M0,6 V-4 M0,-1 L-4,-6 M0,0 L4,-5',fill:'none','stroke-width':1.6,'stroke-linecap':'round',style:'stroke:var(--teal)'},g);
+  });
+  stamp(scatter(PL.aurea.poly,14,19,26,avoid),function(g){
+    el('path',{d:'M0,0 V-7 M-5,-4 L0,-7 L5,-4 M-3,-7 L0,-10 L3,-7',fill:'none','stroke-width':1.3,'stroke-linecap':'round',style:'stroke:var(--rose);opacity:.85'},g);
+  });
+  stamp([[200,640],[160,668],[236,672],[262,650],[170,642],[218,678]],function(g){
+    st(el('path',{d:'M-8,0 C-8,-9 8,-9 8,0 Z M-2,0 V6 H2 V0'},g),'var(--lime)',null,.9).style.fillOpacity=.8;
+  });
+
+  el('path',{d:smooth(RIVER,false),'class':'river'},clipG);
+
+  var gR=el('g',{'class':'layer-rutas'},svg);
+  ROUTES.forEach(function(r){el('path',{d:smooth(r.pts,false),'class':'route '+r.c},gR);});
+  function pathLabel(id,pts,text){
+    el('path',{id:id,d:smooth(pts,false),fill:'none'},defs);
+    var t=el('text',{'class':'rtxt',dy:-6},gR);
+    el('textPath',{href:'#'+id,startOffset:'50%','text-anchor':'middle'},t).textContent=text;
+  }
+  pathLabel('lp-merc',[[158,334],[215,314],[300,286],[385,296]],'Camino de los Mercaderes');
+  pathLabel('lp-polvo',[[585,399],[640,406],[700,417],[748,430]],'Ruta del Polvo');
+  pathLabel('lp-rio',[[520,175],[492,228],[470,285]],'Río Cobre');
+
+  var gC=el('g',{'class':'layer-malditas'},svg);
+  A.PLACES.forEach(function(p){
+    if(!p.cursed){return;}
+    el('path',{d:smooth(blob(p.x,p.y,p.rx,p.ry,p.seed),true),'class':'cursed'+(p.status==='Purificada'?' clean':''),'data-place':p.id},gC);
+    var gg=el('g',{'class':'terrain'},gC),r=rng(p.seed+1),i;
+    for(i=0;i<5;i++){
+      var ox=p.x+(r()-.5)*p.rx*1.1,oy=p.y+(r()-.5)*p.ry*1.1;
+      if(p.status==='Purificada'){el('circle',{cx:ox,cy:oy,r:3.2,style:'fill:var(--garnet);opacity:.9'},gg);}
+      else{el('path',{d:'M0,6 V-4 M0,-1 L-4,-5 M0,0 L4,-4 M0,-3 L-2,-7',fill:'none','stroke-width':1.4,'stroke-linecap':'round',transform:'translate('+ox.toFixed(1)+','+oy.toFixed(1)+')',style:'stroke:var(--ash)'},gg);}
+    }
+  });
+
+  var gP=el('g',{},svg);
+  pins.forEach(function(p){
+    var g=el('g',{'class':'pin',tabindex:'0',role:'button','aria-label':p.name,'data-place':p.id,transform:'translate('+p.x+','+p.y+')'},gP);
+    el('circle',{'class':'ring',r:19},g);
+    var col=p.status==='Purificada'?'--moss':(p.cursed?'--ash':A.FAC[p.fac].c);
+    el('use',{href:'#g-'+p.sym,style:'fill:var('+col+')'},g);
+    el('text',{'class':'lbl',x:p.ld[0],y:p.ld[1],'text-anchor':p.ld[2]},g).textContent=p.lab;
+    el('circle',{'class':'hit',r:18},g);
+  });
+
+  var gL=el('g',{},svg);
+  RLABELS.forEach(function(l){el('text',{'class':'rlbl',x:l.x,y:l.y,'font-size':l.s},gL).textContent=l.t;});
+  el('text',{'class':'slbl',transform:'translate(-112,520) rotate(-90)'},gL).textContent='Mar de Plata';
+  el('text',{'class':'slbl',x:430,y:700},gL).textContent='Mar Cobrizo';
+  el('text',{'class':'slbl',transform:'translate(1108,230) rotate(90)'},gL).textContent='Mar del Alba';
+
+  var gK=el('g',{'class':'layer-gente'},svg);
+  A.CHARS.forEach(function(c){
+    var q=TOKENS[c.id];
+    var g=el('g',{'class':'tok',tabindex:'0',role:'button','aria-label':c.name+', '+c.epi,'data-char':c.id,transform:'translate('+q[0]+','+q[1]+')'},gK);
+    el('circle',{r:12,style:'fill:var('+A.FAC[c.fac].c+')'},g);
+    el('text',{},g).textContent=c.name[0];
+  });
+
+  var cg=el('g',{transform:'translate(-60,-176)'},svg);
+  el('circle',{r:30,fill:'none','stroke-width':1,style:'stroke:var(--ink-soft)'},cg);
+  el('path',{d:'M0,-32 L5,-5 L32,0 L5,5 L0,32 L-5,5 L-32,0 L-5,-5 Z','stroke-width':1,'stroke-linejoin':'round',style:'fill:var(--ink-soft);stroke:var(--ink)'},cg);
+  el('path',{d:'M0,-20 L2,-2 L20,0 L2,2 L0,20 L-2,2 L-20,0 L-2,-2 Z',transform:'rotate(45)',style:'fill:var(--land);stroke:var(--ink-soft);stroke-width:.8'},cg);
+  el('text',{y:-38,'text-anchor':'middle','font-size':15,style:'font-family:var(--f-head);font-weight:700;fill:var(--ink)'},cg).textContent='N';
+  var sc=el('g',{transform:'translate(-100,712)'},svg);
+  el('path',{d:'M0,0 H120 M0,-5 V5 M60,-3 V3 M120,-5 V5','stroke-width':1.5,fill:'none',style:'stroke:var(--ink)'},sc);
+  el('text',{x:60,y:20,'text-anchor':'middle','font-size':13,style:'font-family:var(--f-body);font-style:italic;fill:var(--ink-soft)'},sc).textContent='50 leguas';
+};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A, $=A.$, esc=A.esc;
+var cat='todos', sel='humano';
+var LAB={pueblo:'Pueblo',creado:'Criatura creada',criatura:'Criatura'};
+var TABS=[['todos','Todos'],['pueblo','Pueblos'],['creado','Creados'],['criatura','Criaturas']];
+var EXTRA={dragonsombra:['zeyn']};
+
+function list(){return A.BEST.filter(function(c){return cat==='todos'||c.kind===cat;});}
+function find(id){return A.BEST.filter(function(c){return c.id===id;})[0];}
+function known(c){
+  var ids=A.CHARS.filter(function(x){return x.cr===c.id;}).map(function(x){return x.id;});
+  (EXTRA[c.id]||[]).forEach(function(id){if(ids.indexOf(id)<0){ids.push(id);}});
+  return ids;
+}
+function num(c){var n=A.BEST.indexOf(c)+1;return (n<10?'0':'')+n;}
+
+function leftPage(c){
+  var tr=c.traits.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+  return '<div class="pg l"><div class="stamp">'+esc(c.stamp)+'</div>'
+    +'<h3>'+esc(c.name)+'</h3><div class="sub">Registro n.º '+num(c)+' · '+LAB[c.kind]+'</div>'
+    +'<dl class="form"><dt>También</dt><dd>'+esc(c.alias)+'</dd><dt>Hábitat</dt><dd>'+esc(c.realm)+'</dd><dt>Vida</dt><dd>'+esc(c.life)+'</dd><dt>Carácter</dt><dd>'+esc(c.temper)+'</dd><dt>Dieta</dt><dd>'+esc(c.diet)+'</dd></dl>'
+    +'<div class="sec"><h4>Observaciones</h4><p>'+esc(c.desc)+'</p></div>'
+    +'<div class="sec"><h4>Rasgos anotados</h4><ul class="hand">'+tr+'</ul></div>'
+    +'<div class="sec"><h4>Punto débil</h4><p class="hand">'+esc(c.weak)+'</p></div></div>';
+}
+function rightPage(c){
+  var k=known(c).map(function(id){var ch=A.CHARS.filter(function(x){return x.id===id;})[0];return '<button type="button" data-char="'+id+'">'+esc(ch.name)+'</button>';}).join('');
+  return '<div class="pg r">'
+    +'<svg class="clip" viewBox="0 0 26 70" aria-hidden="true"><path d="M6 64 V12 A7 7 0 0 1 20 12 V56 A4 4 0 0 1 12 56 V20" fill="none" stroke="#7d7a76" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    +'<figure class="photo">'+A.sketch(c,false)+'<figcaption>«'+esc(c.alias)+'»</figcaption></figure>'
+    +'<div class="sec"><h4>Casos conocidos</h4>'+(k?'<div class="known">'+k+'</div>':'<p class="hand">Ninguno en nuestro archivo. Se aceptan avisos.</p>')+'</div>'
+    +'<div class="sec"><h4>Notas de la redacción</h4><p class="hand">Registro compilado para The Fang Gazette. Lo no confirmado queda marcado en el sello y no debe contarse como hecho.</p></div></div>';
+}
+
+function render(){
+  var host=$('#v-bestiario'),items=list();
+  if(!items.some(function(c){return c.id===sel;})){sel=items[0].id;}
+  var c=find(sel);
+  var tabs=TABS.map(function(t){return '<button type="button" class="bst-tab" data-bcat="'+t[0]+'" aria-pressed="'+(t[0]===cat)+'">'+t[1]+'</button>';}).join('');
+  var side=items.map(function(x){return '<li><button type="button" class="bst-item'+(x.id===sel?' on':'')+'" data-bsel="'+x.id+'">'+A.sketch(x,true)+'<span>'+esc(x.name)+'</span></button></li>';}).join('');
+  var reel=items.map(function(x){return '<button type="button" class="rc'+(x.id===sel?' on':'')+'" data-bsel="'+x.id+'">'+A.sketch(x,true)+esc(x.name)+'<small>N.º '+num(x)+'</small></button>';}).join('');
+  var pct=Math.round(items.length/A.BEST.length*100);
+  host.innerHTML='<div class="bst">'
+    +'<div class="bst-top"><div class="bst-title">Cuaderno de campo<small>Bestiario de Valdoria y sus alrededores</small></div><div class="bst-tabs" role="group" aria-label="Filtrar registros">'+tabs+'</div></div>'
+    +'<div class="bst-body"><aside class="bst-side"><h4>Archivo</h4><ul>'+side+'</ul><div class="bst-count"><b>Registros reunidos</b>'+items.length+' de '+A.BEST.length+'<div class="bst-bar"><i style="width:'+pct+'%"></i></div></div></aside>'
+    +'<div><div class="book">'+leftPage(c)+rightPage(c)+'<div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>'
+    +'<div class="reelwrap"><button type="button" class="arrow" data-bstep="-1" aria-label="Registro anterior">&lsaquo;</button><div class="reel" id="reel">'+reel+'</div><button type="button" class="arrow" data-bstep="1" aria-label="Registro siguiente">&rsaquo;</button></div></div></div></div>';
+  var on=$('#reel .on');
+  if(on&&on.scrollIntoView){on.scrollIntoView({inline:'center',block:'nearest'});}
+}
+
+A.renderBestiary=render;
+A.selectCreature=function(id){if(find(id)){sel=id;cat='todos';render();}};
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-bcat],[data-bsel],[data-bstep]');
+  if(!b||!b.closest('#v-bestiario')){return;}
+  if(b.hasAttribute('data-bcat')){cat=b.getAttribute('data-bcat');render();return;}
+  if(b.hasAttribute('data-bsel')){sel=b.getAttribute('data-bsel');render();return;}
+  var items=list(),i=0,k;
+  for(k=0;k<items.length;k++){if(items[k].id===sel){i=k;}}
+  i=(i+parseInt(b.getAttribute('data-bstep'),10)+items.length)%items.length;
+  sel=items[i].id;render();
+});
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var A=window.A, $=A.$, $$=A.$$, esc=A.esc, el=A.el, PL=A.PL;
+var CH={}; A.CHARS.forEach(function(c){CH[c.id]=c;});
+function crName(id){var c=A.BEST.filter(function(b){return b.id===id;})[0];return c?c.name:id;}
+
+/* ---------- Paneles del mapa ---------- */
+function eventsFor(pid){return A.EVENTS.filter(function(e){return e.at.indexOf(pid)>-1;}).sort(function(a,b){return a.y-b.y;});}
+function whoChips(ids){
+  return ids.map(function(id){var c=CH[id];return '<button type="button" class="who" data-char="'+id+'"><span class="dot" style="background:var('+A.FAC[c.fac].c+')"></span>'+esc(c.name)+'</button>';}).join('');
+}
+function headBlock(h){return '<div class="block head"><span class="lab">Titular de la Gaceta</span><p>«'+esc(h)+'»</p></div>';}
+function placePanel(p){
+  var f=A.FAC[p.fac],ev=eventsFor(p.id),st='';
+  if(p.status){st='<p style="margin-bottom:8px"><span class="pill" style="--pc:var('+(p.status==='Purificada'?'--moss':'--garnet')+')">'+p.status+'</span>'+(p.id==='espinas'?' <span class="muted">1 de 7 plumas recuperadas</span>':'')+'</p>';}
+  var right='<div class="block"><span class="lab">Quién vive aquí</span>'+(p.who&&p.who.length?whoChips(p.who):'<p class="muted">'+esc(p.empty||'')+'</p>')+'</div>';
+  if(ev.length){right+='<div class="block"><span class="lab">En la cronología</span><ul>'+ev.map(function(e){return '<li><button type="button" class="lnk" data-ev="'+e.id+'"><b>'+e.y+'</b>'+esc(e.t)+'</button></li>';}).join('')+'</ul></div>';}
+  return '<p class="eyebrow">'+esc(p.kind)+' · '+esc(f.n)+'</p><h3>'+esc(p.name)+'</h3>'
+    +'<div class="panelgrid"><div>'+st+'<p>'+esc(p.blurb)+'</p>'+headBlock(p.head)+'</div><div>'+right+'</div></div>';
+}
+function charPanel(c){
+  var f=A.FAC[c.fac],h=PL[c.home];
+  var facts='<dl class="facts"><dt>Raza</dt><dd><button type="button" class="lnk" data-creature="'+c.cr+'">'+esc(c.race)+'</button></dd><dt>Don</dt><dd>'+esc(c.poder)+'</dd><dt>Vive en</dt><dd><button type="button" class="lnk" data-place="'+h.id+'">'+esc(h.name)+'</button></dd></dl>';
+  return '<p class="eyebrow">Personaje · '+esc(f.n)+'</p><h3>'+esc(c.name)+'<em>'+esc(c.epi)+'</em></h3>'
+    +'<div class="panelgrid"><div><p>'+esc(c.txt)+'</p>'+headBlock(c.head)+'</div><div><div class="block">'+facts+'</div><div class="block"><button type="button" class="btn" data-relnode="'+c.id+'">Ver sus vínculos</button> <button type="button" class="btn" data-creature="'+c.cr+'">Ver su raza</button></div></div></div>';
+}
+function selectPlace(id,scroll){
+  var p=PL[id];if(!p){return;}
+  $$('#map .sel').forEach(function(n){n.classList.remove('sel');});
+  $$('#map [data-place="'+id+'"]').forEach(function(n){n.classList.add('sel');});
+  $('#mappanel').innerHTML=placePanel(p);
+  if(scroll){$('#mappanel').scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function selectChar(id,scroll){
+  var c=CH[id];if(!c){return;}
+  $$('#map .sel').forEach(function(n){n.classList.remove('sel');});
+  $('#mappanel').innerHTML=charPanel(c);
+  if(scroll){$('#mappanel').scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+
+/* ---------- Cronología ---------- */
+var filter='todo';
+function rx(y){return y<=1000?30+y/1000*620:650+(y-1000)/42*310;}
+function buildRuler(){
+  var svg=$('#ruler');svg.innerHTML='';
+  el('path',{d:'M30,46 H640 M660,46 H975','stroke-width':2,style:'stroke:var(--ink-soft)'},svg);
+  el('path',{d:'M643,38 L649,54 M653,38 L659,54','stroke-width':1.6,fill:'none',style:'stroke:var(--ink-soft)'},svg);
+  [0,200,400,600,800,1000,1020,1040].forEach(function(y){
+    var x=rx(y);
+    el('path',{d:'M'+x+',46 V54','stroke-width':1.4,style:'stroke:var(--ink-soft)'},svg);
+    el('text',{x:x,y:70,'class':'rk'},svg).textContent=y;
+  });
+  A.EVENTS.forEach(function(e){
+    var col=A.KIND[e.k][1],x=rx(e.y),w=e.y2?Math.max(7,rx(e.y2)-rx(e.y)):0;
+    var g=el('g',{'class':'rdot','data-ev':e.id,tabindex:'0',role:'button','aria-label':e.y+': '+e.t},svg),s;
+    if(e.k==='guerra'){s=el('rect',{x:x-(w?0:4),y:37,width:w||8,height:18,rx:1},g);}
+    else{s=el('circle',{cx:x,cy:46,r:5.5},g);}
+    s.style.fill='var('+col+')';
+    if(e.k==='guerra'){el('text',{x:x+(w?w/2:0),y:28,'class':'rk w'},g).textContent=e.y;}
+    el('title',{},g).textContent=e.y+': '+e.t;
+  });
+}
+function buildFilters(){
+  var opts=[['todo','Todo'],['guerra','Guerras'],['magia','Magia y criaturas'],['paz','Pactos y paz'],['suceso','Sucesos']];
+  $('#filters').innerHTML=opts.map(function(o){return '<button type="button" class="chip" data-filter="'+o[0]+'" aria-pressed="'+(o[0]===filter)+'">'+o[1]+'</button>';}).join('');
+}
+function buildTimeline(){
+  var list=A.EVENTS.slice().sort(function(a,b){return a.y-b.y;}).filter(function(e){return filter==='todo'||e.k===filter;});
+  $('#tl').innerHTML=list.map(function(e){
+    var k=A.KIND[e.k],cap='Era del Reino';
+    if(e.y2){cap='hasta el '+e.y2+' · '+(e.y2-e.y)+' años';}
+    if(e.ongoing){cap='en curso';}
+    var chips=e.at.map(function(id){return '<button type="button" class="chip sm" data-place="'+id+'">'+esc(PL[id].name)+'</button>';}).join('');
+    return '<li class="ev" id="ev-'+e.id+'" style="--kc:var('+k[1]+')"><div class="ev-year"><strong>'+e.y+'</strong><small>'+cap+'</small></div><div class="ev-rail"></div>'
+      +'<div class="ev-body sunk"><span class="pill" style="--pc:var('+k[1]+')">'+k[0]+'</span><h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p><div class="chips">'+chips+'</div></div></li>';
+  }).join('');
+}
+function flashEvent(id){
+  var n=$('#ev-'+id);if(!n){return;}
+  n.scrollIntoView({behavior:'smooth',block:'center'});
+  n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');
+}
+
+/* ---------- Relaciones ---------- */
+var relMode='pj',relSel={pj:'zeyn',reinos:'valdoria'};
+var PJ_ORDER=['zeyn','alaric','yuki','kurt','rud','ded','splash','abril','onix','kokoa','mikah','freya','erika','celeste','nina','atsuo','saul','lexie','yeremy','lucas'];
+function relData(){
+  if(relMode==='pj'){
+    return {nodes:PJ_ORDER.map(function(id){var c=CH[id];return {id:id,name:c.name,sub:'',fac:c.fac,init:c.name[0]};}),edges:A.EDGES,rx:400,ry:290,r:26};
+  }
+  return {nodes:A.KN,edges:A.KEDGES,rx:380,ry:280,r:30};
+}
+function drawRel(){
+  var svg=$('#rel');svg.innerHTML='';
+  var d=relData(),cx=500,cy=390,pos={},sel=relSel[relMode],linked={},r=d.r;
+  d.nodes.forEach(function(n,i){var a=(-90+i*360/d.nodes.length)*Math.PI/180;pos[n.id]=[cx+d.rx*Math.cos(a),cy+d.ry*Math.sin(a)];});
+  var gE=el('g',{},svg),gN=el('g',{},svg);
+  linked[sel]=true;
+  d.edges.forEach(function(e){
+    var a=e[0],b=e[1],hit=(a===sel||b===sel);
+    if(hit){linked[a]=true;linked[b]=true;}
+    var p1=pos[a],p2=pos[b],mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,qx=mx+(cx-mx)*.3,qy=my+(cy-my)*.3;
+    var path=el('path',{d:'M'+p1[0].toFixed(1)+','+p1[1].toFixed(1)+' Q'+qx.toFixed(1)+','+qy.toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1),'class':'edge e-'+e[2]+(hit?'':' dim')},gE);
+    el('title',{},path).textContent=A.RELK[e[2]][0];
+  });
+  d.nodes.forEach(function(n){
+    var q=pos[n.id],f=A.FAC[n.fac];
+    var g=el('g',{'class':'node'+(n.id===sel?' sel':'')+(linked[n.id]?'':' dim'),tabindex:'0',role:'button','aria-label':n.name+', ver vínculos','data-rnode':n.id,transform:'translate('+q[0].toFixed(1)+','+q[1].toFixed(1)+')'},gN);
+    el('circle',{'class':'halo',r:r+9},g);
+    el('circle',{'class':'frame2',r:r+5},g);
+    el('circle',{'class':'core',r:r,style:'fill:var('+f.c+')'},g);
+    var t=el('text',{'class':'init',style:'font-size:'+(r>27?26:22)+'px'},g);t.textContent=n.init;t.style.fill='var('+(f.t||'--on')+')';
+    el('text',{'class':'nm',y:r+22},g).textContent=n.name;
+    if(n.sub){el('text',{'class':'sb',y:r+40},g).textContent=n.sub;}
+  });
+  var name=d.nodes.filter(function(n){return n.id===sel;})[0].name;
+  var rows=d.edges.filter(function(e){return e[0]===sel||e[1]===sel;}).map(function(e){
+    var other=e[0]===sel?e[1]:e[0],on=d.nodes.filter(function(n){return n.id===other;})[0],k=A.RELK[e[2]];
+    return '<li style="break-inside:avoid;margin-bottom:10px"><div class="top"><span class="pill" style="--pc:var('+k[1]+')">'+k[0]+'</span><button type="button" class="lnk" data-rnode="'+other+'">'+esc(on.name)+'</button></div><p>'+esc(e[3])+'</p></li>';
+  }).join('');
+  $('#relpanel').innerHTML='<p class="eyebrow">'+(relMode==='pj'?'Personaje':'Potencia')+'</p><h3>'+esc(name)+'</h3><ul class="rels" style="columns:2 300px;column-gap:30px;margin-top:10px">'+rows+'</ul>';
+}
+
+/* ---------- Otros bloques ---------- */
+function buildFlags(){
+  $('#flags').innerHTML=Object.keys(A.FAC).map(function(k){var f=A.FAC[k];return '<span><span class="dot" style="background:var('+f.c+')"></span>'+esc(f.n)+'</span>';}).join('');
+}
+function buildPlaceNav(){
+  $('#placenav').innerHTML=A.PLACES.map(function(p){return '<button type="button" class="chip sm" data-place="'+p.id+'">'+esc(p.name)+'</button>';}).join('');
+}
+function buildCards(){
+  $('#cards').innerHTML=A.CHARS.map(function(c){
+    var f=A.FAC[c.fac],h=PL[c.home];
+    return '<article class="sunk card"><div class="top"><div class="badge" style="background:var('+f.c+');color:var('+(f.t||'--on')+')">'+c.name[0]+'</div><h3>'+esc(c.name)+'<em>'+esc(c.epi)+'</em></h3></div>'
+      +'<p><span class="pill" style="--pc:var('+f.c+')">'+esc(c.race)+'</span></p>'
+      +'<p>'+esc(c.txt)+'</p>'
+      +'<div class="block"><span class="lab">Don</span><p>'+esc(c.poder)+'</p></div>'
+      +'<div class="block head"><span class="lab">Titular</span><p>«'+esc(c.head)+'»</p></div>'
+      +'<div class="acts"><button type="button" class="btn" data-place="'+h.id+'">En el mapa</button><button type="button" class="btn" data-relnode="'+c.id+'">Vínculos</button><button type="button" class="btn" data-creature="'+c.cr+'">Raza</button></div></article>';
+  }).join('');
+}
+function buildThumbs(){
+  var ids=['castle','dragon','crystal','tent','gear','mask','shell','hall'];
+  $('#thumbs').innerHTML=ids.map(function(k){return '<div><svg viewBox="-17 -17 34 34"><use href="#g-'+k+'" style="fill:#e9dec4;stroke:#120d0e;stroke-width:1"/></svg></div>';}).join('');
+}
+
+/* ---------- Navegación ---------- */
+var TABS=['mapa','cronologia','relaciones','personajes','bestiario'],current='mapa';
+function showTab(n){
+  if(TABS.indexOf(n)<0){n='mapa';}
+  TABS.forEach(function(t){
+    var on=t===n,b=$('#t-'+t);
+    if(on){b.setAttribute('aria-current','page');}else{b.removeAttribute('aria-current');}
+    if(t!=='bestiario'){$('#v-'+t).hidden=!on;}
+  });
+  $('#cols').hidden=(n==='bestiario');
+  $('#v-bestiario').hidden=(n!=='bestiario');
+  if(n==='bestiario'&&!$('#v-bestiario').firstChild){A.renderBestiary();}
+  current=n;
+}
+function go(n){showTab(n);try{if(location.hash!=='#'+n){location.hash=n;}}catch(e){}}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-tab],[data-layer],[data-filter],[data-mode],[data-place],[data-char],[data-ev],[data-relnode],[data-rnode],[data-creature],#prevtab,#nexttab');
+  if(!b){return;}
+  if(b.id==='prevtab'||b.id==='nexttab'){
+    var i=TABS.indexOf(current)+(b.id==='nexttab'?1:-1);
+    go(TABS[(i+TABS.length)%TABS.length]);window.scrollTo(0,0);return;
+  }
+  if(b.hasAttribute('data-tab')){go(b.getAttribute('data-tab'));window.scrollTo(0,0);return;}
+  if(b.hasAttribute('data-layer')){
+    var l=b.getAttribute('data-layer'),on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on);$('#map').classList.toggle('hide-'+l,!on);return;
+  }
+  if(b.hasAttribute('data-filter')){filter=b.getAttribute('data-filter');buildFilters();buildTimeline();return;}
+  if(b.hasAttribute('data-mode')){
+    relMode=b.getAttribute('data-mode');
+    $$('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-mode')===relMode);});
+    drawRel();return;
+  }
+  if(b.hasAttribute('data-rnode')){relSel[relMode]=b.getAttribute('data-rnode');drawRel();return;}
+  if(b.hasAttribute('data-relnode')){
+    relMode='pj';relSel.pj=b.getAttribute('data-relnode');
+    $$('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-mode')===relMode);});
+    drawRel();go('relaciones');window.scrollTo(0,0);return;
+  }
+  if(b.hasAttribute('data-creature')){
+    go('bestiario');A.selectCreature(b.getAttribute('data-creature'));window.scrollTo(0,0);return;
+  }
+  if(b.hasAttribute('data-ev')){
+    var id=b.getAttribute('data-ev');
+    if(filter!=='todo'){filter='todo';buildFilters();buildTimeline();}
+    go('cronologia');setTimeout(function(){flashEvent(id);},60);return;
+  }
+  var was=current;go('mapa');
+  if(b.hasAttribute('data-place')){selectPlace(b.getAttribute('data-place'),was==='mapa');}else{selectChar(b.getAttribute('data-char'),was==='mapa');}
+  if(was!=='mapa'){var mb=$('.mapbox');if(mb){mb.scrollIntoView({behavior:'smooth',block:'start'});}}
+});
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('g[tabindex]')){
+    e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  }
+});
+window.addEventListener('hashchange',function(){showTab(location.hash.slice(1));});
+
+A.buildMap();buildThumbs();buildFlags();buildPlaceNav();buildRuler();buildFilters();buildTimeline();drawRel();buildCards();
+selectPlace('valdoria',false);
+showTab(location.hash.slice(1)||'mapa');
+})();
+
+</script>
+
+</body>
+</html>
